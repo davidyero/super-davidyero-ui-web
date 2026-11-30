@@ -1,5 +1,11 @@
 # Changelog — @davidyero/ui-web
 
+## 0.36.0 — 2026-11-30
+
+- **`SuperSidebar` con `singleOpen` (acordeón)**: solo una sección abierta a la vez. Abrir
+  otra pliega la que estaba abierta, también cuando se abre sola por ser la de la página
+  actual. Arranca con una abierta como mucho. Aditivo: por defecto sigue como antes.
+
 ## 0.35.1 — 2026-11-22
 
 - **Arreglo: el riel de `SuperSidebar` (`collapsed`) con muchas entradas** ya no se sale por

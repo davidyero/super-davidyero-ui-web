@@ -36,6 +36,7 @@ export const useSuperSidebar = <TId extends string>(
   sections: ReadonlyArray<SuperSidebarSection> | undefined,
   storageKey: string,
   activeId?: TId,
+  singleOpen = false,
 ) => {
   const groups = useMemo(() => {
     const meta = new Map((sections ?? []).map((s) => [s.id, s]));
@@ -65,12 +66,31 @@ export const useSuperSidebar = <TId extends string>(
     return { groups: out, standalone };
   }, [items, sections]);
 
+  const sectionIds = useMemo(
+    () => groups.groups.flatMap((g) => (g.section ? [g.section.id] : [])),
+    [groups],
+  );
+
+  /** Con `singleOpen`, abrir una sección pliega todas las demás. */
+  const opening = useCallback(
+    (prev: Record<string, boolean>, id: string): Record<string, boolean> =>
+      singleOpen
+        ? { ...Object.fromEntries(sectionIds.map((other) => [other, true])), [id]: false }
+        : { ...prev, [id]: false },
+    [sectionIds, singleOpen],
+  );
+
   const [folded, setFolded] = useState<Record<string, boolean>>(() => {
     const defaults = Object.fromEntries(
       (sections ?? []).filter((s) => s.defaultCollapsed).map((s) => [s.id, true]),
     );
     const stored = typeof window === 'undefined' ? null : readStored(storageKey);
-    return { ...defaults, ...stored };
+    if (!singleOpen) return { ...defaults, ...stored };
+    // Acordeón: arranca todo plegado salvo, como mucho, la primera abierta que se recuerde.
+    const ids = [...new Set(items.flatMap((item) => (item.section && !item.standalone ? [item.section] : [])))];
+    const merged: Record<string, boolean> = { ...defaults, ...stored };
+    const open = ids.find((id) => !merged[id]);
+    return Object.fromEntries(ids.map((id) => [id, id !== open]));
   });
 
   // Si la página actual cae en una sección plegada, la sección se abre sola: al montar y
@@ -81,7 +101,7 @@ export const useSuperSidebar = <TId extends string>(
   if (openKey !== openedFor) {
     setOpenedFor(openKey);
     if (activeSection && folded[activeSection]) {
-      const next = { ...folded, [activeSection]: false };
+      const next = opening(folded, activeSection);
       setFolded(next);
       writeStored(storageKey, next);
     }
@@ -90,12 +110,12 @@ export const useSuperSidebar = <TId extends string>(
   const toggle = useCallback(
     (id: string) => {
       setFolded((prev) => {
-        const next = { ...prev, [id]: !prev[id] };
+        const next = prev[id] ? opening(prev, id) : { ...prev, [id]: true };
         writeStored(storageKey, next);
         return next;
       });
     },
-    [storageKey],
+    [opening, storageKey],
   );
 
   return { ...groups, isFolded: (id: string) => Boolean(folded[id]), toggle };
