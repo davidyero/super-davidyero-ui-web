@@ -58,6 +58,11 @@ export interface SuperSidebarProps<TId extends string = string> {
    * hay dos barras con secciones en la misma web. Por defecto, `ariaLabel`.
    */
   storageKey?: string;
+  /**
+   * Acordeón: solo una sección abierta a la vez. Abrir una pliega las demás, también
+   * cuando se abre sola por ser la de la página actual. Por defecto, `false`.
+   */
+  singleOpen?: boolean;
   /** Entrada de la página actual: se marca y lleva `aria-current="page"`. */
   activeId?: TId;
   /** Al elegir una entrada sin `href` (o además de navegar). */

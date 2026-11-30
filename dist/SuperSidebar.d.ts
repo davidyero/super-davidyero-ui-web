@@ -56,6 +56,11 @@ interface SuperSidebarProps<TId extends string = string> {
      * hay dos barras con secciones en la misma web. Por defecto, `ariaLabel`.
      */
     storageKey?: string;
+    /**
+     * Acordeón: solo una sección abierta a la vez. Abrir una pliega las demás, también
+     * cuando se abre sola por ser la de la página actual. Por defecto, `false`.
+     */
+    singleOpen?: boolean;
     /** Entrada de la página actual: se marca y lleva `aria-current="page"`. */
     activeId?: TId;
     /** Al elegir una entrada sin `href` (o además de navegar). */
@@ -82,7 +87,7 @@ interface SuperSidebarProps<TId extends string = string> {
  * recuerda cuáles están plegados); `standalone` las deja al final, siempre visibles.
  * `badge` pinta un contador y `trailing`, algo propio a la derecha.
  */
-declare const SuperSidebar: <TId extends string = string>({ items, sections, storageKey, activeId, onSelect, ariaLabel, collapsed, header, footer, className, }: SuperSidebarProps<TId>) => ReactElement;
+declare const SuperSidebar: <TId extends string = string>({ items, sections, storageKey, singleOpen, activeId, onSelect, ariaLabel, collapsed, header, footer, className, }: SuperSidebarProps<TId>) => ReactElement;
 
 export { SuperSidebar };
 export type { SuperSidebarItem, SuperSidebarProps, SuperSidebarSection };

@@ -6,7 +6,7 @@ import { space, focusVisible, transition } from './chunk-HF3T4CF3.js';
 import { reducedMotion, transitionOf, timing, ms } from './chunk-KETZYNAG.js';
 import { v } from './chunk-VQ2WXUA7.js';
 import './chunk-X7SCOXRS.js';
-import { useId, Fragment as Fragment$1, useMemo, useState, useCallback } from 'react';
+import { useId, Fragment as Fragment$1, useMemo, useCallback, useState } from 'react';
 import styled from '@emotion/styled';
 import { jsxs, jsx, Fragment } from '@emotion/react/jsx-runtime';
 
@@ -187,7 +187,7 @@ var writeStored = (key, value) => {
   } catch {
   }
 };
-var useSuperSidebar = (items, sections, storageKey, activeId) => {
+var useSuperSidebar = (items, sections, storageKey, activeId, singleOpen = false) => {
   const groups = useMemo(() => {
     const meta = new Map((sections ?? []).map((s) => [s.id, s]));
     const out = [];
@@ -215,12 +215,26 @@ var useSuperSidebar = (items, sections, storageKey, activeId) => {
     }
     return { groups: out, standalone };
   }, [items, sections]);
+  const sectionIds = useMemo(
+    () => groups.groups.flatMap((g) => g.section ? [g.section.id] : []),
+    [groups]
+  );
+  const opening = useCallback(
+    (prev, id) => singleOpen ? { ...Object.fromEntries(sectionIds.map((other) => [other, true])), [id]: false } : { ...prev, [id]: false },
+    [sectionIds, singleOpen]
+  );
   const [folded, setFolded] = useState(() => {
     const defaults = Object.fromEntries(
       (sections ?? []).filter((s) => s.defaultCollapsed).map((s) => [s.id, true])
     );
     const stored = typeof window === "undefined" ? null : readStored(storageKey);
-    return { ...defaults, ...stored };
+    if (!singleOpen) return { ...defaults, ...stored };
+    const ids = [
+      ...new Set(items.flatMap((item) => item.section && !item.standalone ? [item.section] : []))
+    ];
+    const merged = { ...defaults, ...stored };
+    const open = ids.find((id) => !merged[id]);
+    return Object.fromEntries(ids.map((id) => [id, id !== open]));
   });
   const activeSection = items.find((item) => item.id === activeId && !item.standalone)?.section;
   const [openedFor, setOpenedFor] = useState(void 0);
@@ -228,7 +242,7 @@ var useSuperSidebar = (items, sections, storageKey, activeId) => {
   if (openKey !== openedFor) {
     setOpenedFor(openKey);
     if (activeSection && folded[activeSection]) {
-      const next = { ...folded, [activeSection]: false };
+      const next = opening(folded, activeSection);
       setFolded(next);
       writeStored(storageKey, next);
     }
@@ -236,12 +250,12 @@ var useSuperSidebar = (items, sections, storageKey, activeId) => {
   const toggle = useCallback(
     (id) => {
       setFolded((prev) => {
-        const next = { ...prev, [id]: !prev[id] };
+        const next = prev[id] ? opening(prev, id) : { ...prev, [id]: true };
         writeStored(storageKey, next);
         return next;
       });
     },
-    [storageKey]
+    [opening, storageKey]
   );
   return { ...groups, isFolded: (id) => Boolean(folded[id]), toggle };
 };
@@ -250,6 +264,7 @@ var SuperSidebar = ({
   items,
   sections,
   storageKey,
+  singleOpen = false,
   activeId,
   onSelect,
   ariaLabel,
@@ -264,7 +279,8 @@ var SuperSidebar = ({
     items,
     sections,
     storageKey ?? ariaLabel,
-    activeId
+    activeId,
+    singleOpen
   );
   const renderEntry = (item) => {
     const active = item.id === activeId;

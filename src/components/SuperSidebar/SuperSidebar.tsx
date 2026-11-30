@@ -37,6 +37,7 @@ export const SuperSidebar = <TId extends string = string>({
   items,
   sections,
   storageKey,
+  singleOpen = false,
   activeId,
   onSelect,
   ariaLabel,
@@ -52,6 +53,7 @@ export const SuperSidebar = <TId extends string = string>({
     sections,
     storageKey ?? ariaLabel,
     activeId,
+    singleOpen,
   );
 
   const renderEntry = (item: SuperSidebarItem<TId>): ReactElement => {
