@@ -229,7 +229,9 @@ var useSuperSidebar = (items, sections, storageKey, activeId, singleOpen = false
     );
     const stored = typeof window === "undefined" ? null : readStored(storageKey);
     if (!singleOpen) return { ...defaults, ...stored };
-    const ids = [...new Set(items.flatMap((item) => item.section && !item.standalone ? [item.section] : []))];
+    const ids = [
+      ...new Set(items.flatMap((item) => item.section && !item.standalone ? [item.section] : []))
+    ];
     const merged = { ...defaults, ...stored };
     const open = ids.find((id) => !merged[id]);
     return Object.fromEntries(ids.map((id) => [id, id !== open]));

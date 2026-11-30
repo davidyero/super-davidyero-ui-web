@@ -87,7 +87,9 @@ export const useSuperSidebar = <TId extends string>(
     const stored = typeof window === 'undefined' ? null : readStored(storageKey);
     if (!singleOpen) return { ...defaults, ...stored };
     // Acordeón: arranca todo plegado salvo, como mucho, la primera abierta que se recuerde.
-    const ids = [...new Set(items.flatMap((item) => (item.section && !item.standalone ? [item.section] : [])))];
+    const ids = [
+      ...new Set(items.flatMap((item) => (item.section && !item.standalone ? [item.section] : []))),
+    ];
     const merged: Record<string, boolean> = { ...defaults, ...stored };
     const open = ids.find((id) => !merged[id]);
     return Object.fromEntries(ids.map((id) => [id, id !== open]));

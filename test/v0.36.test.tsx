@@ -25,10 +25,13 @@ describe('0.36 · SuperSidebar con singleOpen (acordeón)', () => {
   it('abrir una sección cierra la que estaba abierta', () => {
     renderWithTheme(<SuperSidebar ariaLabel="Menú" items={items} sections={sections} singleOpen />);
     // Arranca con una sola abierta, como mucho.
-    expect(['Datos', 'Gestión', 'Salud'].filter((n) => expanded(n) === 'true').length).toBeLessThanOrEqual(1);
+    expect(
+      ['Datos', 'Gestión', 'Salud'].filter((n) => expanded(n) === 'true').length,
+    ).toBeLessThanOrEqual(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Gestión' }));
-    if (expanded('Gestión') !== 'true') fireEvent.click(screen.getByRole('button', { name: 'Gestión' }));
+    if (expanded('Gestión') !== 'true')
+      fireEvent.click(screen.getByRole('button', { name: 'Gestión' }));
     expect(expanded('Gestión')).toBe('true');
     expect(expanded('Datos')).toBe('false');
 
@@ -41,7 +44,8 @@ describe('0.36 · SuperSidebar con singleOpen (acordeón)', () => {
   it('se puede cerrar la abierta y quedar todo plegado', () => {
     renderWithTheme(<SuperSidebar ariaLabel="Menú" items={items} sections={sections} singleOpen />);
     fireEvent.click(screen.getByRole('button', { name: 'Salud' }));
-    if (expanded('Salud') !== 'true') fireEvent.click(screen.getByRole('button', { name: 'Salud' }));
+    if (expanded('Salud') !== 'true')
+      fireEvent.click(screen.getByRole('button', { name: 'Salud' }));
     fireEvent.click(screen.getByRole('button', { name: 'Salud' }));
     expect(['Datos', 'Gestión', 'Salud'].every((n) => expanded(n) === 'false')).toBe(true);
   });
