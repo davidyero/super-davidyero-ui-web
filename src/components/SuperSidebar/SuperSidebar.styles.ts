@@ -107,6 +107,8 @@ export const SectionToggle = styled.button({
   gap: space.sm,
   width: '100%',
   minHeight: '36px',
+  // Igual que las entradas: en táctil, 44px de objetivo.
+  '@media (pointer: coarse)': { minHeight: '44px' },
   marginTop: space.sm,
   padding: `0 ${space.md}`,
   boxSizing: 'border-box',
