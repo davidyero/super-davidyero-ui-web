@@ -1,5 +1,18 @@
 # Changelog — @davidyero/ui-web
 
+## 0.36.2 — 2026-12-01
+
+- **Arreglo: `SuperSidebar` con `singleOpen` y entradas que llegan tarde** (auditoría #445).
+  Si las secciones aparecían después del montaje (menú cargado en diferido), quedaban todas
+  abiertas. Ahora el plegado se calcula en cada render sobre las secciones que existen: como
+  mucho una abierta, y la que llega tarde queda plegada si ya hay otra abierta. Sin
+  `singleOpen`, una sección con `defaultCollapsed` que llega tarde también arranca plegada.
+- **Encabezados de sección de 44px en táctil** (`pointer: coarse`), como las entradas (#446).
+- Los ids de sección se calculan de una sola forma en `useSuperSidebar` (#447).
+- README: la fila de `SuperSidebar` recoge `sections`, `storageKey`, `singleOpen` y las
+  props de las entradas (#448).
+- Tests del acordeón sin clics repetidos: cada clic se comprueba una vez (#449).
+
 ## 0.36.1 — 2026-11-30
 
 - **`SuperSidebar` más compacto**: las entradas pasan de 44 a 36px de alto mínimo, igual que

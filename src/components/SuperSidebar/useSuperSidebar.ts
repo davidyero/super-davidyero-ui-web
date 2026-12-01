@@ -71,29 +71,44 @@ export const useSuperSidebar = <TId extends string>(
     [groups],
   );
 
-  /** Con `singleOpen`, abrir una sección pliega todas las demás. */
-  const opening = useCallback(
-    (prev: Record<string, boolean>, id: string): Record<string, boolean> =>
-      singleOpen
-        ? { ...Object.fromEntries(sectionIds.map((other) => [other, true])), [id]: false }
-        : { ...prev, [id]: false },
-    [sectionIds, singleOpen],
+  // Preferencias al montar (lo recordado). Se leen una vez; lo que se decide después va
+  // a `chosen`, que manda sobre ellas.
+  const [stored] = useState(() => (typeof window === 'undefined' ? null : readStored(storageKey)));
+  const [chosen, setChosen] = useState<Record<string, boolean>>({});
+
+  /**
+   * Plegado efectivo de cada sección que existe AHORA. Se calcula en cada render, así que
+   * una sección que llega después del montaje (entradas cargadas en diferido) recibe su
+   * estado igual que las del principio: con `singleOpen`, plegada si ya hay otra abierta.
+   */
+  const folded = useMemo(() => {
+    const defaults = new Set((sections ?? []).filter((s) => s.defaultCollapsed).map((s) => s.id));
+    const preferred = (id: string): boolean => chosen[id] ?? stored?.[id] ?? defaults.has(id);
+    if (!singleOpen) return Object.fromEntries(sectionIds.map((id) => [id, preferred(id)]));
+    // Acordeón: como mucho una abierta. Gana la que se abrió en esta sesión; si no hay,
+    // la primera que se recuerde abierta.
+    const open =
+      sectionIds.find((id) => chosen[id] === false) ??
+      sectionIds.find((id) => !(id in chosen) && !preferred(id));
+    return Object.fromEntries(sectionIds.map((id) => [id, id !== open]));
+  }, [sectionIds, sections, chosen, stored, singleOpen]);
+
+  const commit = useCallback(
+    (next: Record<string, boolean>) => {
+      setChosen(next);
+      writeStored(storageKey, next);
+    },
+    [storageKey],
   );
 
-  const [folded, setFolded] = useState<Record<string, boolean>>(() => {
-    const defaults = Object.fromEntries(
-      (sections ?? []).filter((s) => s.defaultCollapsed).map((s) => [s.id, true]),
-    );
-    const stored = typeof window === 'undefined' ? null : readStored(storageKey);
-    if (!singleOpen) return { ...defaults, ...stored };
-    // Acordeón: arranca todo plegado salvo, como mucho, la primera abierta que se recuerde.
-    const ids = [
-      ...new Set(items.flatMap((item) => (item.section && !item.standalone ? [item.section] : []))),
-    ];
-    const merged: Record<string, boolean> = { ...defaults, ...stored };
-    const open = ids.find((id) => !merged[id]);
-    return Object.fromEntries(ids.map((id) => [id, id !== open]));
-  });
+  /** Con `singleOpen`, abrir una sección pliega todas las demás. */
+  const opening = useCallback(
+    (id: string): Record<string, boolean> =>
+      singleOpen
+        ? { ...Object.fromEntries(sectionIds.map((other) => [other, true])), [id]: false }
+        : { ...folded, [id]: false },
+    [folded, sectionIds, singleOpen],
+  );
 
   // Si la página actual cae en una sección plegada, la sección se abre sola: al montar y
   // cada vez que se navega a otra entrada.
@@ -102,22 +117,12 @@ export const useSuperSidebar = <TId extends string>(
   const openKey = activeSection ? `${String(activeId)}@${activeSection}` : undefined;
   if (openKey !== openedFor) {
     setOpenedFor(openKey);
-    if (activeSection && folded[activeSection]) {
-      const next = opening(folded, activeSection);
-      setFolded(next);
-      writeStored(storageKey, next);
-    }
+    if (activeSection && folded[activeSection]) commit(opening(activeSection));
   }
 
   const toggle = useCallback(
-    (id: string) => {
-      setFolded((prev) => {
-        const next = prev[id] ? opening(prev, id) : { ...prev, [id]: true };
-        writeStored(storageKey, next);
-        return next;
-      });
-    },
-    [opening, storageKey],
+    (id: string) => commit(folded[id] ? opening(id) : { ...folded, [id]: true }),
+    [commit, folded, opening],
   );
 
   return { ...groups, isFolded: (id: string) => Boolean(folded[id]), toggle };

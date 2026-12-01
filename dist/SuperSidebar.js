@@ -6,7 +6,7 @@ import { space, focusVisible, transition } from './chunk-HF3T4CF3.js';
 import { reducedMotion, transitionOf, timing, ms } from './chunk-KETZYNAG.js';
 import { v } from './chunk-VQ2WXUA7.js';
 import './chunk-X7SCOXRS.js';
-import { useId, Fragment as Fragment$1, useMemo, useCallback, useState } from 'react';
+import { useId, Fragment as Fragment$1, useMemo, useState, useCallback } from 'react';
 import styled from '@emotion/styled';
 import { jsxs, jsx, Fragment } from '@emotion/react/jsx-runtime';
 
@@ -90,6 +90,8 @@ var SectionToggle = styled.button({
   gap: space.sm,
   width: "100%",
   minHeight: "36px",
+  // Igual que las entradas: en táctil, 44px de objetivo.
+  "@media (pointer: coarse)": { minHeight: "44px" },
   marginTop: space.sm,
   padding: `0 ${space.md}`,
   boxSizing: "border-box",
@@ -222,43 +224,36 @@ var useSuperSidebar = (items, sections, storageKey, activeId, singleOpen = false
     () => groups.groups.flatMap((g) => g.section ? [g.section.id] : []),
     [groups]
   );
-  const opening = useCallback(
-    (prev, id) => singleOpen ? { ...Object.fromEntries(sectionIds.map((other) => [other, true])), [id]: false } : { ...prev, [id]: false },
-    [sectionIds, singleOpen]
+  const [stored] = useState(() => typeof window === "undefined" ? null : readStored(storageKey));
+  const [chosen, setChosen] = useState({});
+  const folded = useMemo(() => {
+    const defaults = new Set((sections ?? []).filter((s) => s.defaultCollapsed).map((s) => s.id));
+    const preferred = (id) => chosen[id] ?? stored?.[id] ?? defaults.has(id);
+    if (!singleOpen) return Object.fromEntries(sectionIds.map((id) => [id, preferred(id)]));
+    const open = sectionIds.find((id) => chosen[id] === false) ?? sectionIds.find((id) => !(id in chosen) && !preferred(id));
+    return Object.fromEntries(sectionIds.map((id) => [id, id !== open]));
+  }, [sectionIds, sections, chosen, stored, singleOpen]);
+  const commit = useCallback(
+    (next) => {
+      setChosen(next);
+      writeStored(storageKey, next);
+    },
+    [storageKey]
   );
-  const [folded, setFolded] = useState(() => {
-    const defaults = Object.fromEntries(
-      (sections ?? []).filter((s) => s.defaultCollapsed).map((s) => [s.id, true])
-    );
-    const stored = typeof window === "undefined" ? null : readStored(storageKey);
-    if (!singleOpen) return { ...defaults, ...stored };
-    const ids = [
-      ...new Set(items.flatMap((item) => item.section && !item.standalone ? [item.section] : []))
-    ];
-    const merged = { ...defaults, ...stored };
-    const open = ids.find((id) => !merged[id]);
-    return Object.fromEntries(ids.map((id) => [id, id !== open]));
-  });
+  const opening = useCallback(
+    (id) => singleOpen ? { ...Object.fromEntries(sectionIds.map((other) => [other, true])), [id]: false } : { ...folded, [id]: false },
+    [folded, sectionIds, singleOpen]
+  );
   const activeSection = items.find((item) => item.id === activeId && !item.standalone)?.section;
   const [openedFor, setOpenedFor] = useState(void 0);
   const openKey = activeSection ? `${String(activeId)}@${activeSection}` : void 0;
   if (openKey !== openedFor) {
     setOpenedFor(openKey);
-    if (activeSection && folded[activeSection]) {
-      const next = opening(folded, activeSection);
-      setFolded(next);
-      writeStored(storageKey, next);
-    }
+    if (activeSection && folded[activeSection]) commit(opening(activeSection));
   }
   const toggle = useCallback(
-    (id) => {
-      setFolded((prev) => {
-        const next = prev[id] ? opening(prev, id) : { ...prev, [id]: true };
-        writeStored(storageKey, next);
-        return next;
-      });
-    },
-    [opening, storageKey]
+    (id) => commit(folded[id] ? opening(id) : { ...folded, [id]: true }),
+    [commit, folded, opening]
   );
   return { ...groups, isFolded: (id) => Boolean(folded[id]), toggle };
 };

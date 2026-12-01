@@ -1,8 +1,9 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SuperSidebar } from '../src/components/SuperSidebar/SuperSidebar';
 import type { SuperSidebarItem } from '../src/components/SuperSidebar/SuperSidebar';
-import { renderWithTheme } from './renderWithTheme';
+import { SuperThemeProvider } from '../src/theme/SuperThemeProvider';
+import { renderWithTheme, TEST_LABELS } from './renderWithTheme';
 
 const items: SuperSidebarItem[] = [
   { id: 'home', label: 'Inicio', icon: 'info' },
@@ -15,6 +16,17 @@ const sections = [
   { id: 'gestion', label: 'Gestión' },
   { id: 'salud', label: 'Salud' },
 ];
+
+/** Menú con tema que se puede volver a pintar con otras entradas (llegan en diferido). */
+const renderMenu = (menuItems: SuperSidebarItem[]) => {
+  const ui = (list: SuperSidebarItem[]) => (
+    <SuperThemeProvider mode="light" labels={TEST_LABELS}>
+      <SuperSidebar ariaLabel="Menú" items={list} sections={sections} singleOpen />
+    </SuperThemeProvider>
+  );
+  const view = render(ui(menuItems));
+  return { setItems: (list: SuperSidebarItem[]) => view.rerender(ui(list)) };
+};
 
 const expanded = (name: string) =>
   screen.getByRole('button', { name }).getAttribute('aria-expanded');
@@ -30,8 +42,6 @@ describe('0.36 · SuperSidebar con singleOpen (acordeón)', () => {
     ).toBeLessThanOrEqual(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Gestión' }));
-    if (expanded('Gestión') !== 'true')
-      fireEvent.click(screen.getByRole('button', { name: 'Gestión' }));
     expect(expanded('Gestión')).toBe('true');
     expect(expanded('Datos')).toBe('false');
 
@@ -44,8 +54,7 @@ describe('0.36 · SuperSidebar con singleOpen (acordeón)', () => {
   it('se puede cerrar la abierta y quedar todo plegado', () => {
     renderWithTheme(<SuperSidebar ariaLabel="Menú" items={items} sections={sections} singleOpen />);
     fireEvent.click(screen.getByRole('button', { name: 'Salud' }));
-    if (expanded('Salud') !== 'true')
-      fireEvent.click(screen.getByRole('button', { name: 'Salud' }));
+    expect(expanded('Salud')).toBe('true');
     fireEvent.click(screen.getByRole('button', { name: 'Salud' }));
     expect(['Datos', 'Gestión', 'Salud'].every((n) => expanded(n) === 'false')).toBe(true);
   });
@@ -67,5 +76,23 @@ describe('0.36 · SuperSidebar con singleOpen (acordeón)', () => {
     renderWithTheme(<SuperSidebar ariaLabel="Menú" items={items} sections={sections} />);
     expect(expanded('Datos')).toBe('true');
     expect(expanded('Gestión')).toBe('true');
+  });
+
+  it('las secciones que llegan después del montaje no se abren todas (#445)', () => {
+    const { setItems } = renderMenu(items.slice(0, 1));
+    setItems(items);
+    expect(
+      ['Datos', 'Gestión', 'Salud'].filter((n) => expanded(n) === 'true').length,
+    ).toBeLessThanOrEqual(1);
+  });
+
+  it('con una ya abierta, la sección que llega tarde queda plegada (#445)', () => {
+    const { setItems } = renderMenu(items.slice(0, 2));
+    // Sin nada recordado, la única sección que hay arranca abierta.
+    expect(expanded('Datos')).toBe('true');
+    setItems(items);
+    expect(expanded('Datos')).toBe('true');
+    expect(expanded('Gestión')).toBe('false');
+    expect(expanded('Salud')).toBe('false');
   });
 });
