@@ -50,7 +50,10 @@ var entryStyles = ({ $active, $collapsed }) => ({
   justifyContent: $collapsed ? "center" : "flex-start",
   gap: space.md,
   width: "100%",
-  minHeight: "44px",
+  // 36px, como los encabezados de sección: con 44 la entrada activa se veía como un bloque.
+  // En pantallas táctiles vuelve a 44 para que el dedo acierte.
+  minHeight: "36px",
+  "@media (pointer: coarse)": { minHeight: "44px" },
   boxSizing: "border-box",
   padding: $collapsed ? 0 : `0 ${space.md}`,
   border: "none",
