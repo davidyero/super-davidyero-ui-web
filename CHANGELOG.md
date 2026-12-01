@@ -1,5 +1,11 @@
 # Changelog — @davidyero/ui-web
 
+## 0.36.1 — 2026-11-30
+
+- **`SuperSidebar` más compacto**: las entradas pasan de 44 a 36px de alto mínimo, igual que
+  los encabezados de sección. La entrada activa ya no se ve como un bloque grande. En
+  pantallas táctiles (`pointer: coarse`) siguen en 44px.
+
 ## 0.36.0 — 2026-11-30
 
 - **`SuperSidebar` con `singleOpen` (acordeón)**: solo una sección abierta a la vez. Abrir
