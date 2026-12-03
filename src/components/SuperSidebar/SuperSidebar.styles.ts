@@ -2,7 +2,11 @@ import type { CSSObject } from '@emotion/react';
 import styled from '@emotion/styled';
 import { ms, reducedMotion, timing, transitionOf } from '../../styles/motion';
 import { focusVisible, space, transition } from '../../styles/scale';
+import { SIDEBAR_VARS } from '../../styles/sidebarVars';
 import { v } from '../../theme/vars';
+
+const rowGap = `var(${SIDEBAR_VARS.rowGap}, ${space.xxs})`;
+const sectionGap = `var(${SIDEBAR_VARS.sectionGap}, ${space.sm})`;
 
 /** Anchos de la barra: completa y plegada (solo iconos). */
 export const SIDEBAR_WIDTH = { expanded: '240px', collapsed: '64px' } as const;
@@ -38,12 +42,12 @@ export const Header = styled.div<{ $collapsed: boolean }>(({ $collapsed }) => ({
 export const NavList = styled.div<{ $collapsed: boolean }>(({ $collapsed }) => ({
   display: 'flex',
   flexDirection: 'column',
-  gap: space.xxs,
+  gap: rowGap,
   flex: 1,
   minHeight: 0,
   overflowY: 'auto',
   overflowX: $collapsed ? 'hidden' : undefined,
-  overscrollBehavior: 'contain',
+  overscrollBehavior: `var(${SIDEBAR_VARS.overscroll}, contain)`,
 }));
 
 export const ItemWrap = styled.div({ display: 'flex', width: '100%' });
@@ -109,7 +113,7 @@ export const SectionToggle = styled.button({
   minHeight: '36px',
   // Igual que las entradas: en táctil, 44px de objetivo.
   '@media (pointer: coarse)': { minHeight: '44px' },
-  marginTop: space.sm,
+  marginTop: sectionGap,
   padding: `0 ${space.md}`,
   boxSizing: 'border-box',
   border: 'none',
@@ -148,7 +152,7 @@ export const SectionBody = styled.div<{ $folded: boolean }>(({ $folded }) => ({
   '& > div': {
     display: 'flex',
     flexDirection: 'column',
-    gap: space.xxs,
+    gap: rowGap,
     minHeight: 0,
     overflow: 'hidden',
   },

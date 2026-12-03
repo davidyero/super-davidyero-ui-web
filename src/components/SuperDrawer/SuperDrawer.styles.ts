@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { reducedMotion, timing } from '../../styles/motion';
 import { focusVisible, media, scrim, space, zIndex } from '../../styles/scale';
 import { v } from '../../theme/vars';
+import { sidebarInDrawer } from '../../styles/sidebarVars';
 import { fadeIn, fadeOut, scrimMotion } from '../../styles/overlayMotion';
 
 const slideIn = keyframes({ from: { transform: 'translateX(100%)' } });
@@ -75,7 +76,10 @@ export const Body = styled.div({
   flex: 1,
   minHeight: 0,
   overflowY: 'auto',
-  padding: `0 ${space.xl} ${space.xl}`,
+  overscrollBehavior: 'contain',
+  padding: `0 ${space.xl} calc(${space.xl} + env(safe-area-inset-bottom, 0px))`,
+  // El `SuperSidebar` que va dentro cede el scroll al cajón y junta sus filas.
+  ...sidebarInDrawer,
 });
 
 export const Footer = styled.div({
