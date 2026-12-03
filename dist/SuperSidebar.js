@@ -1,3 +1,4 @@
+import { SIDEBAR_VARS } from './chunk-SO3DWQCZ.js';
 import { SuperTooltip } from './chunk-XPCTM7N5.js';
 import { SuperTypography } from './chunk-YEEOPOLF.js';
 import { SuperIcon } from './chunk-5FQD532Q.js';
@@ -10,6 +11,8 @@ import { useId, Fragment as Fragment$1, useMemo, useState, useCallback } from 'r
 import styled from '@emotion/styled';
 import { jsxs, jsx, Fragment } from '@emotion/react/jsx-runtime';
 
+var rowGap = `var(${SIDEBAR_VARS.rowGap}, ${space.xxs})`;
+var sectionGap = `var(${SIDEBAR_VARS.sectionGap}, ${space.sm})`;
 var SIDEBAR_WIDTH = { expanded: "240px", collapsed: "64px" };
 var Aside = styled.aside(({ $collapsed }) => ({
   display: "flex",
@@ -35,12 +38,12 @@ var Header = styled.div(({ $collapsed }) => ({
 var NavList = styled.div(({ $collapsed }) => ({
   display: "flex",
   flexDirection: "column",
-  gap: space.xxs,
+  gap: rowGap,
   flex: 1,
   minHeight: 0,
   overflowY: "auto",
   overflowX: $collapsed ? "hidden" : void 0,
-  overscrollBehavior: "contain"
+  overscrollBehavior: `var(${SIDEBAR_VARS.overscroll}, contain)`
 }));
 var ItemWrap = styled.div({ display: "flex", width: "100%" });
 var entryStyles = ({ $active, $collapsed }) => ({
@@ -92,7 +95,7 @@ var SectionToggle = styled.button({
   minHeight: "36px",
   // Igual que las entradas: en táctil, 44px de objetivo.
   "@media (pointer: coarse)": { minHeight: "44px" },
-  marginTop: space.sm,
+  marginTop: sectionGap,
   padding: `0 ${space.md}`,
   boxSizing: "border-box",
   border: "none",
@@ -122,7 +125,7 @@ var SectionBody = styled.div(({ $folded }) => ({
   "& > div": {
     display: "flex",
     flexDirection: "column",
-    gap: space.xxs,
+    gap: rowGap,
     minHeight: 0,
     overflow: "hidden"
   }

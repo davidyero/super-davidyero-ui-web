@@ -1,5 +1,15 @@
 # Changelog — @davidyero/ui-web
 
+## 0.36.3 — 2026-12-03
+
+- **Arreglo: el menú del móvil no hacía scroll.** `SuperSidebar` dentro de `SuperDrawer`
+  llevaba `overscroll-behavior: contain` en una lista que no desborda. Chrome (desde la 144) lo
+  aplica igual y el gesto no llegaba al cajón. Dentro del cajón ahora es `auto`; el propio
+  cajón lleva `contain`, así que el fondo no se mueve. Fuera del cajón no cambia.
+- **Filas juntas en el móvil**: dentro del cajón se quita el hueco entre filas y secciones.
+  La zona táctil sigue en 44px.
+- `SuperDrawer` deja libre la zona segura de abajo (`safe-area-inset-bottom`).
+
 ## 0.36.2 — 2026-12-01
 
 - **Arreglo: `SuperSidebar` con `singleOpen` y entradas que llegan tarde** (auditoría #445).

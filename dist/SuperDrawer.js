@@ -1,3 +1,4 @@
+import { sidebarInDrawer } from './chunk-SO3DWQCZ.js';
 import { scrimMotion, fadeOut, fadeIn, useSuperModal, usePresence } from './chunk-E6W5N3XY.js';
 import { SuperTypography } from './chunk-YEEOPOLF.js';
 import { SuperIcon } from './chunk-5FQD532Q.js';
@@ -74,7 +75,10 @@ var Body = styled.div({
   flex: 1,
   minHeight: 0,
   overflowY: "auto",
-  padding: `0 ${space.xl} ${space.xl}`
+  overscrollBehavior: "contain",
+  padding: `0 ${space.xl} calc(${space.xl} + env(safe-area-inset-bottom, 0px))`,
+  // El `SuperSidebar` que va dentro cede el scroll al cajón y junta sus filas.
+  ...sidebarInDrawer
 });
 var Footer = styled.div({
   display: "flex",
