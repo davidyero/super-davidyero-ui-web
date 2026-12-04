@@ -14,6 +14,7 @@ import { jsxs, jsx, Fragment } from '@emotion/react/jsx-runtime';
 var rowGap = `var(${SIDEBAR_VARS.rowGap}, ${space.xxs})`;
 var sectionGap = `var(${SIDEBAR_VARS.sectionGap}, ${space.sm})`;
 var SIDEBAR_WIDTH = { expanded: "240px", collapsed: "64px" };
+var SIDEBAR_SECTION_INDENT = space.md;
 var Aside = styled.aside(({ $collapsed }) => ({
   display: "flex",
   flexDirection: "column",
@@ -127,6 +128,8 @@ var SectionBody = styled.div(({ $folded }) => ({
     flexDirection: "column",
     gap: rowGap,
     minHeight: 0,
+    minWidth: 0,
+    paddingLeft: SIDEBAR_SECTION_INDENT,
     overflow: "hidden"
   }
 }));

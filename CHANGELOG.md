@@ -1,5 +1,13 @@
 # Changelog — @davidyero/ui-web
 
+## 0.37.0 — 2026-12-04
+
+- **`SuperSidebar`: las entradas de una sección van con sangría** (`SIDEBAR_SECTION_INDENT`,
+  12px), para que se vea qué cuelga de cada encabezado. Igual en móvil y en escritorio.
+  Con la barra plegada (`collapsed`) no hay secciones y no cambia nada. Las entradas
+  sueltas y las `standalone` siguen alineadas con los encabezados. El toque sigue en 44px
+  y el texto que no cabe se corta con «…».
+
 ## 0.36.3 — 2026-12-03
 
 - **Arreglo: el menú del móvil no hacía scroll.** `SuperSidebar` dentro de `SuperDrawer`
