@@ -11,6 +11,12 @@ const sectionGap = `var(${SIDEBAR_VARS.sectionGap}, ${space.sm})`;
 /** Anchos de la barra: completa y plegada (solo iconos). */
 export const SIDEBAR_WIDTH = { expanded: '240px', collapsed: '64px' } as const;
 
+/**
+ * Sangría de las entradas dentro de una sección plegable: así se ve qué cuelga de cada
+ * encabezado. Igual en móvil y escritorio; con la barra plegada no hay secciones y no aplica.
+ */
+export const SIDEBAR_SECTION_INDENT = space.md;
+
 export const Aside = styled.aside<{ $collapsed: boolean }>(({ $collapsed }) => ({
   display: 'flex',
   flexDirection: 'column',
@@ -154,6 +160,8 @@ export const SectionBody = styled.div<{ $folded: boolean }>(({ $folded }) => ({
     flexDirection: 'column',
     gap: rowGap,
     minHeight: 0,
+    minWidth: 0,
+    paddingLeft: SIDEBAR_SECTION_INDENT,
     overflow: 'hidden',
   },
 }));
