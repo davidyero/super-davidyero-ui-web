@@ -227,6 +227,14 @@ export const Playground = (): ReactElement => {
                 Enlace externo
               </SuperButton>
             </Row>
+            <Row>
+              <SuperButton size="lg" align="between" rightIcon="chevronRight" fullWidth>
+                Empezar
+              </SuperButton>
+              <SuperButton size="lg" align="between" loading loadingText="Leyendo alias…" fullWidth>
+                Guardar y entrar
+              </SuperButton>
+            </Row>
           </Section>
 
           <Grid>

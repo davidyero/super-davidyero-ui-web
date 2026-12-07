@@ -16,6 +16,7 @@ export const SuperSegmented = <TValue extends string = string>({
   size = 'md',
   variant = 'default',
   fullWidth = false,
+  shape = 'pill',
   className,
 }: SuperSegmentedProps<TValue>): ReactElement => {
   const refs = useRef(new Map<TValue, HTMLButtonElement>());
@@ -52,12 +53,14 @@ export const SuperSegmented = <TValue extends string = string>({
       onKeyDown={onKeyDown}
       $fullWidth={fullWidth}
       $variant={variant}
+      $shape={shape}
       className={className}
     >
       {box && (
         <Thumb
           aria-hidden
           $variant={variant}
+          $shape={shape}
           $animate={animate}
           style={{
             width: box.width,
@@ -87,6 +90,7 @@ export const SuperSegmented = <TValue extends string = string>({
             $size={size}
             $fullWidth={fullWidth}
             $variant={variant}
+            $shape={shape}
             onClick={() => onChange(option.value)}
           >
             {option.icon}

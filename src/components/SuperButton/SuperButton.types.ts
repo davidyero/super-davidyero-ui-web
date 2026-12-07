@@ -3,12 +3,21 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 export type ButtonVariant =
   'primary' | 'secondary' | 'neutral' | 'outline' | 'ghost' | 'danger' | 'success';
 export type ButtonSize = 'sm' | 'md' | 'lg';
+/** `center` (por defecto) o `between`: texto a la izquierda y `rightIcon` a la derecha. */
+export type ButtonAlign = 'center' | 'between';
 
 export interface SuperButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** Spinner interno, bloquea el clic y evita el doble envío hasta que resuelve. */
   loading?: boolean;
+  /**
+   * Texto junto al spinner mientras `loading` (p. ej. «Guardando…»). El botón conserva su
+   * ancho. Sin él, solo el spinner (como hasta ahora).
+   */
+  loadingText?: string;
+  /** Alineación del contenido. `between`: texto a la izquierda y flecha a la derecha. */
+  align?: ButtonAlign;
   fullWidth?: boolean;
   /** Nombre de icono (registro del provider o id de Iconify). */
   leftIcon?: string;

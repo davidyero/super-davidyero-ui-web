@@ -2,7 +2,7 @@ import type { MouseEvent, ReactElement } from 'react';
 import { useSuperTheme } from '../../theme/SuperThemeContext';
 import { SuperIcon } from '../SuperIcon/SuperIcon';
 import { SuperLoader } from '../SuperLoader/SuperLoader';
-import { AnchorEl, ButtonEl, Content, SpinnerSlot } from './SuperButton.styles';
+import { AnchorEl, ButtonEl, Content, Lead, SpinnerSlot } from './SuperButton.styles';
 import type { ButtonSize, SuperButtonProps } from './SuperButton.types';
 
 const ICON_PX: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 };
@@ -15,6 +15,8 @@ export const SuperButton = ({
   variant = 'primary',
   size = 'md',
   loading = false,
+  loadingText,
+  align = 'center',
   disabled = false,
   fullWidth = false,
   leftIcon,
@@ -30,18 +32,29 @@ export const SuperButton = ({
   const { LinkComponent } = useSuperTheme();
   const inactive = disabled || loading;
   const iconPx = ICON_PX[size];
+  const between = align === 'between' && !iconOnly;
   const styleProps = { $variant: variant, $size: size, $fullWidth: fullWidth, $iconOnly: iconOnly };
 
   const content = (
     <>
-      <Content $hidden={loading}>
-        {leftIcon ? <SuperIcon name={leftIcon} size={iconPx} /> : null}
-        {children}
+      <Content $hidden={loading} $between={between}>
+        {between ? (
+          <Lead>
+            {leftIcon ? <SuperIcon name={leftIcon} size={iconPx} /> : null}
+            {children}
+          </Lead>
+        ) : (
+          <>
+            {leftIcon ? <SuperIcon name={leftIcon} size={iconPx} /> : null}
+            {children}
+          </>
+        )}
         {rightIcon ? <SuperIcon name={rightIcon} size={iconPx} /> : null}
       </Content>
       {loading ? (
-        <SpinnerSlot>
+        <SpinnerSlot $size={size} $between={between} $withText={Boolean(loadingText)}>
           <SuperLoader size="sm" color="inherit" decorative />
+          {loadingText ? <span>{loadingText}</span> : null}
         </SpinnerSlot>
       ) : null}
     </>
@@ -95,4 +108,4 @@ export const SuperButton = ({
   );
 };
 
-export type { SuperButtonProps, ButtonVariant, ButtonSize } from './SuperButton.types';
+export type { SuperButtonProps, ButtonVariant, ButtonSize, ButtonAlign } from './SuperButton.types';

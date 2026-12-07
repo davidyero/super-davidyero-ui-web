@@ -1,5 +1,5 @@
 import { SuperPrefToggle, PREF_GLYPH_SIZE, PREF_COLORS } from './chunk-KGT422VM.js';
-import { SuperSegmented } from './chunk-C525SV4P.js';
+import { SuperSegmented } from './chunk-LEDM2NSS.js';
 import './chunk-VQU5XOBI.js';
 import { SuperFlag } from './chunk-EZCIMIPU.js';
 import './chunk-YEEOPOLF.js';

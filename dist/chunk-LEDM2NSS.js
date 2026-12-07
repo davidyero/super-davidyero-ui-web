@@ -5,10 +5,11 @@ import { useRef } from 'react';
 import styled from '@emotion/styled';
 import { jsxs, jsx } from '@emotion/react/jsx-runtime';
 
+var radiusOf = (shape) => shape === "square" ? "2px" : v.radius.pill;
 var reduceMotion = "@media (prefers-reduced-motion: reduce)";
 var iconSide = (size) => size === "sm" ? "36px" : "44px";
 var Track = styled.div(
-  ({ $fullWidth, $variant }) => ({
+  ({ $fullWidth, $variant, $shape }) => ({
     position: "relative",
     display: $fullWidth ? "flex" : "inline-flex",
     width: $fullWidth ? "100%" : void 0,
@@ -16,18 +17,18 @@ var Track = styled.div(
     gap: space.xxs,
     padding: space.xxs,
     border: `1px solid ${v.border}`,
-    borderRadius: v.radius.pill,
+    borderRadius: radiusOf($shape),
     background: $variant === "icon" ? v.surfaceSunken : v.surface,
     overflowX: "auto",
     scrollbarWidth: "none"
   })
 );
 var Thumb = styled.span(
-  ({ $variant, $animate }) => ({
+  ({ $variant, $animate, $shape }) => ({
     position: "absolute",
     top: 0,
     left: 0,
-    borderRadius: v.radius.pill,
+    borderRadius: radiusOf($shape),
     background: $variant === "icon" ? v.surface : v.text,
     boxShadow: $variant === "icon" ? v.shadow.sm : "none",
     pointerEvents: "none",
@@ -35,7 +36,7 @@ var Thumb = styled.span(
     [reduceMotion]: { transition: "none" }
   })
 );
-var Option = styled.button(({ $active, $size, $fullWidth, $variant }) => ({
+var Option = styled.button(({ $active, $size, $fullWidth, $variant, $shape }) => ({
   position: "relative",
   zIndex: 1,
   flex: $fullWidth ? "1 1 0" : "0 0 auto",
@@ -47,7 +48,7 @@ var Option = styled.button(({ $active, $size, $fullWidth, $variant }) => ({
   minWidth: $variant === "icon" ? iconSide($size) : void 0,
   padding: $variant === "icon" ? 0 : `0 ${$size === "sm" ? space.md : space.lg}`,
   border: "none",
-  borderRadius: v.radius.pill,
+  borderRadius: radiusOf($shape),
   // El fondo de la activa lo pone el Thumb; aquí solo el color del texto.
   background: "transparent",
   color: $active ? v.surface : v.textBody,
@@ -80,6 +81,7 @@ var SuperSegmented = ({
   size = "md",
   variant = "default",
   fullWidth = false,
+  shape = "pill",
   className
 }) => {
   const refs = useRef(/* @__PURE__ */ new Map());
@@ -115,6 +117,7 @@ var SuperSegmented = ({
       onKeyDown,
       $fullWidth: fullWidth,
       $variant: variant,
+      $shape: shape,
       className,
       children: [
         box && /* @__PURE__ */ jsx(
@@ -122,6 +125,7 @@ var SuperSegmented = ({
           {
             "aria-hidden": true,
             $variant: variant,
+            $shape: shape,
             $animate: animate,
             style: {
               width: box.width,
@@ -151,6 +155,7 @@ var SuperSegmented = ({
               $size: size,
               $fullWidth: fullWidth,
               $variant: variant,
+              $shape: shape,
               onClick: () => onChange(option.value),
               children: [
                 option.icon,

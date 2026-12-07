@@ -22,6 +22,10 @@ export interface SuperSegmentedProps<TValue extends string = string> {
    * `icon`: solo iconos redondos (banderas de idioma); la activa sobre un círculo de superficie.
    */
   variant?: 'default' | 'icon';
+  /**
+   * `pill` (por defecto): redondo. `square`: recto, con radio de 2 px (estilo consola).
+   */
+  shape?: 'pill' | 'square';
   /** Ocupa todo el ancho y reparte las opciones a partes iguales. */
   fullWidth?: boolean;
   className?: string;

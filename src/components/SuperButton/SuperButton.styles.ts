@@ -110,19 +110,42 @@ export const AnchorEl = styled('a', {
   shouldForwardProp: (prop) => prop !== 'as' && !prop.startsWith('$'),
 })<ButtonStyleProps>(base);
 
-export const Content = styled.span<{ $hidden: boolean }>(({ $hidden }) => ({
+export const Content = styled.span<{ $hidden: boolean; $between?: boolean }>(
+  ({ $hidden, $between }) => ({
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 'inherit',
+    // `align="between"`: ocupa todo el botón, texto a la izquierda y flecha a la derecha.
+    flex: $between ? '1 1 auto' : undefined,
+    justifyContent: $between ? 'space-between' : undefined,
+    minWidth: 0,
+    // opacity y no visibility: el texto sigue dando nombre accesible al botón
+    // mientras el spinner ocupa su sitio.
+    opacity: $hidden ? 0 : 1,
+  }),
+);
+
+/** Icono a la izquierda y texto, juntos (lado izquierdo de `align="between"`). */
+export const Lead = styled.span({
   display: 'inline-flex',
   alignItems: 'center',
   gap: 'inherit',
-  // opacity y no visibility: el texto sigue dando nombre accesible al botón
-  // mientras el spinner ocupa su sitio.
-  opacity: $hidden ? 0 : 1,
-}));
+  minWidth: 0,
+});
 
-export const SpinnerSlot = styled.span({
+export const SpinnerSlot = styled.span<{
+  $size: ButtonSize;
+  $between: boolean;
+  $withText: boolean;
+}>(({ $size, $between, $withText }) => ({
   position: 'absolute',
   inset: 0,
   display: 'inline-flex',
   alignItems: 'center',
-  justifyContent: 'center',
-});
+  // Con `loadingText` y `between`, spinner y texto a la izquierda, como el contenido.
+  justifyContent: $between && $withText ? 'flex-start' : 'center',
+  gap: SIZE[$size].gap,
+  padding: `0 ${SIZE[$size].padX}`,
+  overflow: 'hidden',
+  '& > span:last-child:not(:first-child)': { overflow: 'hidden', textOverflow: 'ellipsis' },
+}));

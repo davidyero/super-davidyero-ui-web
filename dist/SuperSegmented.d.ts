@@ -21,6 +21,10 @@ interface SuperSegmentedProps<TValue extends string = string> {
      * `icon`: solo iconos redondos (banderas de idioma); la activa sobre un círculo de superficie.
      */
     variant?: 'default' | 'icon';
+    /**
+     * `pill` (por defecto): redondo. `square`: recto, con radio de 2 px (estilo consola).
+     */
+    shape?: 'pill' | 'square';
     /** Ocupa todo el ancho y reparte las opciones a partes iguales. */
     fullWidth?: boolean;
     className?: string;
@@ -31,7 +35,7 @@ interface SuperSegmentedProps<TValue extends string = string> {
  * activa se desliza al cambiar. Variante `icon` para banderas de idioma.
  * Flechas, Inicio y Fin mueven la selección (patrón ARIA de tabs).
  */
-declare const SuperSegmented: <TValue extends string = string>({ options, value, onChange, ariaLabel, size, variant, fullWidth, className, }: SuperSegmentedProps<TValue>) => ReactElement;
+declare const SuperSegmented: <TValue extends string = string>({ options, value, onChange, ariaLabel, size, variant, fullWidth, shape, className, }: SuperSegmentedProps<TValue>) => ReactElement;
 
 export { SuperSegmented };
 export type { SuperSegmentedOption, SuperSegmentedProps };

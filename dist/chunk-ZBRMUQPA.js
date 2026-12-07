@@ -98,26 +98,45 @@ var ButtonEl = styled.button(base);
 var AnchorEl = styled("a", {
   shouldForwardProp: (prop) => prop !== "as" && !prop.startsWith("$")
 })(base);
-var Content = styled.span(({ $hidden }) => ({
+var Content = styled.span(
+  ({ $hidden, $between }) => ({
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "inherit",
+    // `align="between"`: ocupa todo el botón, texto a la izquierda y flecha a la derecha.
+    flex: $between ? "1 1 auto" : void 0,
+    justifyContent: $between ? "space-between" : void 0,
+    minWidth: 0,
+    // opacity y no visibility: el texto sigue dando nombre accesible al botón
+    // mientras el spinner ocupa su sitio.
+    opacity: $hidden ? 0 : 1
+  })
+);
+var Lead = styled.span({
   display: "inline-flex",
   alignItems: "center",
   gap: "inherit",
-  // opacity y no visibility: el texto sigue dando nombre accesible al botón
-  // mientras el spinner ocupa su sitio.
-  opacity: $hidden ? 0 : 1
-}));
-var SpinnerSlot = styled.span({
+  minWidth: 0
+});
+var SpinnerSlot = styled.span(({ $size, $between, $withText }) => ({
   position: "absolute",
   inset: 0,
   display: "inline-flex",
   alignItems: "center",
-  justifyContent: "center"
-});
+  // Con `loadingText` y `between`, spinner y texto a la izquierda, como el contenido.
+  justifyContent: $between && $withText ? "flex-start" : "center",
+  gap: SIZE[$size].gap,
+  padding: `0 ${SIZE[$size].padX}`,
+  overflow: "hidden",
+  "& > span:last-child:not(:first-child)": { overflow: "hidden", textOverflow: "ellipsis" }
+}));
 var ICON_PX = { sm: 16, md: 18, lg: 20 };
 var SuperButton = ({
   variant = "primary",
   size = "md",
   loading = false,
+  loadingText,
+  align = "center",
   disabled = false,
   fullWidth = false,
   leftIcon,
@@ -133,14 +152,23 @@ var SuperButton = ({
   const { LinkComponent } = useSuperTheme();
   const inactive = disabled || loading;
   const iconPx = ICON_PX[size];
+  const between = align === "between" && !iconOnly;
   const styleProps = { $variant: variant, $size: size, $fullWidth: fullWidth, $iconOnly: iconOnly };
   const content = /* @__PURE__ */ jsxs(Fragment, { children: [
-    /* @__PURE__ */ jsxs(Content, { $hidden: loading, children: [
-      leftIcon ? /* @__PURE__ */ jsx(SuperIcon, { name: leftIcon, size: iconPx }) : null,
-      children,
+    /* @__PURE__ */ jsxs(Content, { $hidden: loading, $between: between, children: [
+      between ? /* @__PURE__ */ jsxs(Lead, { children: [
+        leftIcon ? /* @__PURE__ */ jsx(SuperIcon, { name: leftIcon, size: iconPx }) : null,
+        children
+      ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
+        leftIcon ? /* @__PURE__ */ jsx(SuperIcon, { name: leftIcon, size: iconPx }) : null,
+        children
+      ] }),
       rightIcon ? /* @__PURE__ */ jsx(SuperIcon, { name: rightIcon, size: iconPx }) : null
     ] }),
-    loading ? /* @__PURE__ */ jsx(SpinnerSlot, { children: /* @__PURE__ */ jsx(SuperLoader, { size: "sm", color: "inherit", decorative: true }) }) : null
+    loading ? /* @__PURE__ */ jsxs(SpinnerSlot, { $size: size, $between: between, $withText: Boolean(loadingText), children: [
+      /* @__PURE__ */ jsx(SuperLoader, { size: "sm", color: "inherit", decorative: true }),
+      loadingText ? /* @__PURE__ */ jsx("span", { children: loadingText }) : null
+    ] }) : null
   ] });
   if (href) {
     const isExternal = external ?? /^https?:\/\//.test(href);

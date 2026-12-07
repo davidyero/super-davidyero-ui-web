@@ -1,5 +1,18 @@
 # Changelog — @davidyero/ui-web
 
+## 0.38.0 — 2026-12-06
+
+Variantes de consola (las pide SuperEagleMail para igualar su PDF). Todo aditivo: sin las
+props nuevas, nada cambia.
+
+- **`SuperButton align="between"`**: texto (y `leftIcon`) a la izquierda y `rightIcon` a la
+  derecha, como «Empezar →». Por defecto `center`, igual que antes.
+- **`SuperButton loadingText`**: texto junto al spinner mientras `loading` («Leyendo
+  alias…»). El botón conserva su ancho y su nombre accesible; con `align="between"` el
+  spinner y el texto van a la izquierda. Sin él, solo el spinner, como hasta ahora.
+- **`SuperSegmented shape="square"`**: pista, fondo de la activa y opciones rectos (radio
+  de 2 px). Por defecto `pill`.
+
 ## 0.37.0 — 2026-12-04
 
 - **`SuperSidebar`: las entradas de una sección van con sangría** (`SIDEBAR_SECTION_INDENT`,
