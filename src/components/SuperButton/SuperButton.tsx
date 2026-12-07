@@ -35,26 +35,26 @@ export const SuperButton = ({
   const between = align === 'between' && !iconOnly;
   const styleProps = { $variant: variant, $size: size, $fullWidth: fullWidth, $iconOnly: iconOnly };
 
+  // Icono izquierdo y texto se escriben una sola vez; con `between` van juntos en `Lead`.
+  const label = (
+    <>
+      {leftIcon ? <SuperIcon name={leftIcon} size={iconPx} /> : null}
+      {children}
+    </>
+  );
+
   const content = (
     <>
       <Content $hidden={loading} $between={between}>
-        {between ? (
-          <Lead>
-            {leftIcon ? <SuperIcon name={leftIcon} size={iconPx} /> : null}
-            {children}
-          </Lead>
-        ) : (
-          <>
-            {leftIcon ? <SuperIcon name={leftIcon} size={iconPx} /> : null}
-            {children}
-          </>
-        )}
+        {between ? <Lead>{label}</Lead> : label}
         {rightIcon ? <SuperIcon name={rightIcon} size={iconPx} /> : null}
       </Content>
       {loading ? (
         <SpinnerSlot $size={size} $between={between} $withText={Boolean(loadingText)}>
           <SuperLoader size="sm" color="inherit" decorative />
-          {loadingText ? <span>{loadingText}</span> : null}
+          {/* Solo visual: el nombre accesible sigue siendo el de `children` y el estado
+              de carga lo anuncia `aria-busy`. */}
+          {loadingText ? <span aria-hidden="true">{loadingText}</span> : null}
         </SpinnerSlot>
       ) : null}
     </>

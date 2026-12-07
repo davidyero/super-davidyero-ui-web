@@ -1,5 +1,23 @@
 # Changelog — @davidyero/ui-web
 
+## 0.38.1 — 2026-12-07
+
+Arreglos de la auditoría de ui-web.
+
+- **Arreglo (#501): `loadingText` ya no cambia el nombre accesible del botón.** En 0.38.0 el
+  texto de carga se sumaba al nombre («Guardar Leyendo alias…»), al revés de lo que decía el
+  changelog. Ahora es solo visual (`aria-hidden`): el nombre sigue siendo el de `children` y
+  el estado de carga lo anuncia `aria-busy`. Test con el nombre exacto, también con
+  `align="between"` y `leftIcon`.
+- **`SuperButton` (#502):** el bloque de `leftIcon` y `children` se escribe una sola vez; con
+  `align="between"` se envuelve en `Lead`. Sin cambios visuales.
+- **Dependencias (#500):** `@testing-library/jest-dom` pasa a 8.0.0 (solo pide Node ≥ 22,
+  Vitest 5 y `@testing-library/dom` 10, que ya se cumplen; 177 tests en verde). Se quedan:
+  - `@types/node` en 22: el CI corre en Node 22 y los tipos deben coincidir con el runtime;
+    con los de la 26 se podrían usar APIs que en Node 22 no existen.
+  - `typescript` en 6: la 7 rompe `typescript-eslint` 8.74, que exige `typescript < 6.1`.
+    Se sube cuando `typescript-eslint` la soporte.
+
 ## 0.38.0 — 2026-12-06
 
 Variantes de consola (las pide SuperEagleMail para igualar su PDF). Todo aditivo: sin las

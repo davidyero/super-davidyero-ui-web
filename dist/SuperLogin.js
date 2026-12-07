@@ -2,7 +2,7 @@ import { SuperInput } from './chunk-WLSUUPNG.js';
 import './chunk-S3WIIN6X.js';
 import { SuperAuthTemplate } from './chunk-W4FIEYXY.js';
 import { SuperTypography } from './chunk-YEEOPOLF.js';
-import { SuperButton } from './chunk-ZBRMUQPA.js';
+import { SuperButton } from './chunk-UI2IDHZE.js';
 import './chunk-YUSD5QDM.js';
 import './chunk-5FQD532Q.js';
 import './chunk-2OYI3VCV.js';

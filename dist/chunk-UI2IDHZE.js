@@ -154,20 +154,18 @@ var SuperButton = ({
   const iconPx = ICON_PX[size];
   const between = align === "between" && !iconOnly;
   const styleProps = { $variant: variant, $size: size, $fullWidth: fullWidth, $iconOnly: iconOnly };
+  const label = /* @__PURE__ */ jsxs(Fragment, { children: [
+    leftIcon ? /* @__PURE__ */ jsx(SuperIcon, { name: leftIcon, size: iconPx }) : null,
+    children
+  ] });
   const content = /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsxs(Content, { $hidden: loading, $between: between, children: [
-      between ? /* @__PURE__ */ jsxs(Lead, { children: [
-        leftIcon ? /* @__PURE__ */ jsx(SuperIcon, { name: leftIcon, size: iconPx }) : null,
-        children
-      ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
-        leftIcon ? /* @__PURE__ */ jsx(SuperIcon, { name: leftIcon, size: iconPx }) : null,
-        children
-      ] }),
+      between ? /* @__PURE__ */ jsx(Lead, { children: label }) : label,
       rightIcon ? /* @__PURE__ */ jsx(SuperIcon, { name: rightIcon, size: iconPx }) : null
     ] }),
     loading ? /* @__PURE__ */ jsxs(SpinnerSlot, { $size: size, $between: between, $withText: Boolean(loadingText), children: [
       /* @__PURE__ */ jsx(SuperLoader, { size: "sm", color: "inherit", decorative: true }),
-      loadingText ? /* @__PURE__ */ jsx("span", { children: loadingText }) : null
+      loadingText ? /* @__PURE__ */ jsx("span", { "aria-hidden": "true", children: loadingText }) : null
     ] }) : null
   ] });
   if (href) {

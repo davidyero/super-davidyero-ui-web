@@ -28,9 +28,19 @@ describe('0.38 · variantes de consola', () => {
         Guardar
       </SuperButton>,
     );
-    const button = screen.getByRole('button', { name: /Guardar/ });
+    // Nombre exacto: el texto de carga no se suma al nombre accesible (auditoría #501).
+    const button = screen.getByRole('button', { name: 'Guardar' });
     expect(button).toHaveAttribute('aria-busy', 'true');
-    expect(screen.getByText('Leyendo alias…')).toBeInTheDocument();
+    expect(screen.getByText('Leyendo alias…')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('con align="between" y leftIcon, loadingText tampoco cambia el nombre accesible', () => {
+    renderWithTheme(
+      <SuperButton loading loadingText="Cargando…" align="between" leftIcon="chevronRight">
+        Abrir
+      </SuperButton>,
+    );
+    expect(screen.getByRole('button', { name: 'Abrir' })).toHaveAttribute('aria-busy', 'true');
   });
 
   it('sin loadingText, en carga solo hay spinner (como antes)', () => {
