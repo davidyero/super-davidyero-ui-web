@@ -1,5 +1,14 @@
 # Changelog — @davidyero/ui-web
 
+## 0.38.2 — 2026-12-08
+
+- **Arreglo: la hoja móvil de `SuperModal` (`mobileSheet`) ya no «sube y vuelve a bajar» al
+  abrir.** El primer foco se ponía con `focus()` mientras la hoja seguía en
+  `translateY(100%)`, fuera de la pantalla, y el navegador desplazaba el velo (que tiene
+  `overflow: auto`) para enseñar ese botón: en Chrome a 390 px el velo saltaba 465 px y
+  volvía a 0 mientras la hoja subía. Ahora el foco inicial y el de vuelta al cerrar van con
+  `preventScroll`, y la hoja sube en un solo movimiento. Test nuevo.
+
 ## 0.38.1 — 2026-12-07
 
 Arreglos de la auditoría de ui-web.

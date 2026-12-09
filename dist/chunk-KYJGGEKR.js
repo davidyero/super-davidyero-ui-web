@@ -30,7 +30,7 @@ var useSuperModal = (open, onClose) => {
     const focusables = () => dialog ? Array.from(dialog.querySelectorAll(FOCUSABLE)) : [];
     const token = /* @__PURE__ */ Symbol("sd-modal");
     stack.push(token);
-    (focusables()[0] ?? dialog)?.focus();
+    (focusables()[0] ?? dialog)?.focus({ preventScroll: true });
     const html = document.documentElement;
     const gutter = window.innerWidth - html.clientWidth;
     const previousOverflow = document.body.style.overflow;
@@ -75,7 +75,7 @@ var useSuperModal = (open, onClose) => {
       document.body.style.paddingRight = previousPadding;
       html.style.scrollbarGutter = previousGutter;
       document.body.style.scrollbarGutter = previousBodyGutter;
-      previouslyFocused?.focus?.();
+      previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [open]);
   return dialogRef;

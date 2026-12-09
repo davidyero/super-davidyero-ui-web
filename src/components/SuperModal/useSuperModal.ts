@@ -38,7 +38,10 @@ export const useSuperModal = (
     const token = Symbol('sd-modal');
     stack.push(token);
 
-    (focusables()[0] ?? dialog)?.focus();
+    // Sin `preventScroll`: al abrir, la hoja móvil aún está en translateY(100%) y el
+    // navegador desplazaba el velo para enseñar el primer botón; la hoja subía y
+    // bajaba a la vez (se veía subir y volver a bajar). El foco no mueve nada.
+    (focusables()[0] ?? dialog)?.focus({ preventScroll: true });
     // Bloquea el scroll sin que el contenido salte ni quede una franja sin velo:
     // con `scrollbar-gutter: stable` el hueco de la barra seguiría reservado y la
     // capa fija no lo cubriría. Se quita el hueco y se compensa con padding.
@@ -88,7 +91,8 @@ export const useSuperModal = (
       document.body.style.paddingRight = previousPadding;
       html.style.scrollbarGutter = previousGutter;
       document.body.style.scrollbarGutter = previousBodyGutter;
-      previouslyFocused?.focus?.();
+      // Devolver el foco tampoco desplaza la página que queda debajo.
+      previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [open]);
 
