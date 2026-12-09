@@ -1,5 +1,11 @@
 # Changelog — @davidyero/ui-web
 
+## 0.38.3 — 2026-12-09
+
+- Comentario de `useSuperModal`: dice «Con `preventScroll`», como hace el código, y sin la
+  frase repetida (auditoría #530). Sin cambios de comportamiento: las apps no necesitan
+  actualizar.
+
 ## 0.38.2 — 2026-12-08
 
 - **Arreglo: la hoja móvil de `SuperModal` (`mobileSheet`) ya no «sube y vuelve a bajar» al
