@@ -1,7 +1,7 @@
 import type { CSSObject } from '@emotion/react';
 import styled from '@emotion/styled';
 import { ms, reducedMotion, timing, transitionOf } from '../../styles/motion';
-import { focusVisible, space, transition } from '../../styles/scale';
+import { focusVisible, space, touchTarget, transition } from '../../styles/scale';
 import { SIDEBAR_VARS } from '../../styles/sidebarVars';
 import { v } from '../../theme/vars';
 
@@ -73,7 +73,7 @@ const entryStyles = ({ $active, $collapsed }: EntryState): CSSObject => ({
   // 36px, como los encabezados de sección: con 44 la entrada activa se veía como un bloque.
   // En pantallas táctiles vuelve a 44 para que el dedo acierte.
   minHeight: '36px',
-  '@media (pointer: coarse)': { minHeight: '44px' },
+  ...touchTarget,
   boxSizing: 'border-box',
   padding: $collapsed ? 0 : `0 ${space.md}`,
   border: 'none',
@@ -91,6 +91,9 @@ const entryStyles = ({ $active, $collapsed }: EntryState): CSSObject => ({
   },
   '&:focus-visible': focusVisible,
 });
+
+/** Lado de la caja del icono y del contador (el icono mide 20px). */
+const ICON_BOX = '20px';
 
 const ownProp = (prop: string): boolean => prop !== 'as' && !prop.startsWith('$');
 
@@ -118,7 +121,7 @@ export const SectionToggle = styled.button({
   width: '100%',
   minHeight: '36px',
   // Igual que las entradas: en táctil, 44px de objetivo.
-  '@media (pointer: coarse)': { minHeight: '44px' },
+  ...touchTarget,
   marginTop: sectionGap,
   padding: `0 ${space.md}`,
   boxSizing: 'border-box',
@@ -190,15 +193,13 @@ export const Count = styled.span<{ $rail: boolean }>(({ $rail }) => ({
   alignItems: 'center',
   justifyContent: 'center',
   flexShrink: 0,
-  minWidth: '20px',
-  height: '20px',
+  minWidth: ICON_BOX,
+  height: ICON_BOX,
   padding: `0 ${space.xs}`,
   boxSizing: 'border-box',
   borderRadius: v.radius.pill,
   background: v.primary,
   color: v.onPrimary,
-  fontSize: '13px',
-  fontWeight: 600,
   lineHeight: 1,
   fontVariantNumeric: 'tabular-nums',
   marginLeft: $rail ? undefined : 'auto',
@@ -220,8 +221,8 @@ export const Leading = styled.span({
   alignItems: 'center',
   justifyContent: 'center',
   flexShrink: 0,
-  width: '20px',
-  height: '20px',
+  width: ICON_BOX,
+  height: ICON_BOX,
   overflow: 'hidden',
   '& > img, & > svg': { width: '100%', height: '100%', objectFit: 'contain' },
 });

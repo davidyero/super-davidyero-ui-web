@@ -80,7 +80,9 @@ export const SuperSidebar = <TId extends string = string>({
         )}
         {badge ? (
           <Count $rail={collapsed} aria-hidden="true">
-            {countText(badge)}
+            <SuperTypography variant="label" color="inherit" as="span">
+              {countText(badge)}
+            </SuperTypography>
           </Count>
         ) : null}
         {!collapsed && item.trailing ? <Trailing>{item.trailing}</Trailing> : null}

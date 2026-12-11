@@ -84,6 +84,9 @@ export const slide = timing('base');
 /** Hover y colores. Alias de `motion.duration.fast` + `easing.out` (`timing('fast')`). */
 export const transition = timing('fast');
 
+/** Objetivo táctil: con puntero grueso (dedo) el control mide al menos 44px de alto. */
+export const touchTarget = { '@media (pointer: coarse)': { minHeight: '44px' } } as const;
+
 /** Anillo de foco visible, el mismo en todos los controles. */
 export const focusVisible = {
   outline: 'none',

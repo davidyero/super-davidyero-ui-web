@@ -33,6 +33,12 @@ import { defineTokens, type SuperThemeMode } from '../src/theme/tokens';
 import { v } from '../src/theme/vars';
 
 // Dos "apps" con la misma lógica y distinta piel.
+/** Secciones compartidas por las dos barras de ejemplo. */
+const SIDEBAR_SECTIONS = [
+  { id: 'gestion', label: 'Gestión' },
+  { id: 'datos', label: 'Datos' },
+];
+
 const APPS = {
   indigo: defineTokens({ light: {}, dark: {} }),
   lingovida: defineTokens({
@@ -400,10 +406,7 @@ export const Playground = (): ReactElement => {
                   ariaLabel="Menú de ejemplo"
                   storageKey="playground"
                   activeId="apps"
-                  sections={[
-                    { id: 'gestion', label: 'Gestión' },
-                    { id: 'datos', label: 'Datos' },
-                  ]}
+                  sections={SIDEBAR_SECTIONS}
                   items={[
                     { id: 'home', label: 'Inicio', icon: 'info' },
                     {
@@ -435,10 +438,7 @@ export const Playground = (): ReactElement => {
                   ariaLabel="Menú plegado"
                   collapsed
                   activeId="apps"
-                  sections={[
-                    { id: 'gestion', label: 'Gestión' },
-                    { id: 'datos', label: 'Datos' },
-                  ]}
+                  sections={SIDEBAR_SECTIONS}
                   items={[
                     { id: 'home', label: 'Inicio', icon: 'info' },
                     {

@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { controlBox, controlText } from '../../styles/field';
 import { motion, reducedMotion, timing } from '../../styles/motion';
-import { space, zIndex } from '../../styles/scale';
+import { space, touchTarget, zIndex } from '../../styles/scale';
 import { v } from '../../theme/vars';
 
 const HEIGHT = { sm: '34px', md: '42px', lg: '50px' } as const;
@@ -95,7 +95,7 @@ export const Option = styled.li<{ $active: boolean; $selected: boolean; $disable
     cursor: $disabled ? 'not-allowed' : 'pointer',
     // El texto baja de línea antes que salirse de la lista.
     overflowWrap: 'anywhere',
-    '@media (pointer: coarse)': { minHeight: '44px', fontSize: '16px' },
+    '@media (pointer: coarse)': { ...touchTarget['@media (pointer: coarse)'], fontSize: '16px' },
   }),
 );
 
