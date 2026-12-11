@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
-import { S as SuperLocaleThemeSwitchProps } from './SuperLocaleThemeSwitch.types-qskrDb2V.js';
-export { a as SuperColorMode, b as SuperLocale, c as SuperLocaleThemeSwitchLabels } from './SuperLocaleThemeSwitch.types-qskrDb2V.js';
+import { a as SuperLocaleThemeSwitchProps } from './SuperLocaleThemeSwitch.types-tW7Opcx2.js';
+export { b as SuperColorMode, S as SuperLocale, c as SuperLocaleThemeSwitchLabels } from './SuperLocaleThemeSwitch.types-tW7Opcx2.js';
 import './SuperPrefToggle.types-BtDC1Jro.js';
 
 /**
