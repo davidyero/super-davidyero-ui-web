@@ -36,10 +36,10 @@ afterEach(() => window.localStorage.clear());
 describe('0.36 · SuperSidebar con singleOpen (acordeón)', () => {
   it('abrir una sección cierra la que estaba abierta', () => {
     renderWithTheme(<SuperSidebar ariaLabel="Menú" items={items} sections={sections} singleOpen />);
-    // Arranca con una sola abierta, como mucho.
-    expect(
-      ['Datos', 'Gestión', 'Salud'].filter((n) => expanded(n) === 'true').length,
-    ).toBeLessThanOrEqual(1);
+    // Sin nada guardado: «Datos» abierta y el resto plegadas.
+    expect(expanded('Datos')).toBe('true');
+    expect(expanded('Gestión')).toBe('false');
+    expect(expanded('Salud')).toBe('false');
 
     fireEvent.click(screen.getByRole('button', { name: 'Gestión' }));
     expect(expanded('Gestión')).toBe('true');

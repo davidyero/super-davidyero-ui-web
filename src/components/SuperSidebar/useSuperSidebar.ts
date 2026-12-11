@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { SuperSidebarItem, SuperSidebarSection } from './SuperSidebar.types';
 
 const STORAGE_PREFIX = 'sd-sidebar-sections:';
@@ -93,13 +93,11 @@ export const useSuperSidebar = <TId extends string>(
     return Object.fromEntries(sectionIds.map((id) => [id, id !== open]));
   }, [sectionIds, sections, chosen, stored, singleOpen]);
 
-  const commit = useCallback(
-    (next: Record<string, boolean>) => {
-      setChosen(next);
-      writeStored(storageKey, next);
-    },
-    [storageKey],
-  );
+  // Solo lo que el usuario decide se recuerda; abrir la sección activa al navegar no.
+  const [remembered, setRemembered] = useState<Record<string, boolean> | null>(null);
+  useEffect(() => {
+    if (remembered) writeStored(storageKey, remembered);
+  }, [remembered, storageKey]);
 
   /** Con `singleOpen`, abrir una sección pliega todas las demás. */
   const opening = useCallback(
@@ -117,12 +115,16 @@ export const useSuperSidebar = <TId extends string>(
   const openKey = activeSection ? `${String(activeId)}@${activeSection}` : undefined;
   if (openKey !== openedFor) {
     setOpenedFor(openKey);
-    if (activeSection && folded[activeSection]) commit(opening(activeSection));
+    if (activeSection && folded[activeSection]) setChosen(opening(activeSection));
   }
 
   const toggle = useCallback(
-    (id: string) => commit(folded[id] ? opening(id) : { ...folded, [id]: true }),
-    [commit, folded, opening],
+    (id: string) => {
+      const next = folded[id] ? opening(id) : { ...folded, [id]: true };
+      setChosen(next);
+      setRemembered(next);
+    },
+    [folded, opening],
   );
 
   return { ...groups, isFolded: (id: string) => Boolean(folded[id]), toggle };

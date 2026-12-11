@@ -33,10 +33,10 @@ export const Initial = styled('span', {
   justifyContent: 'center',
   width: '100%',
   height: '100%',
-  borderRadius: $size === 'md' ? 10 : 8,
+  borderRadius: $size === 'md' ? v.radius.md : v.radius.sm,
   background: v.primary,
   color: v.onPrimary,
   fontWeight: fontWeight.bold,
-  fontSize: $size === 'md' ? 18 : 15,
+  fontSize: `${Math.round(LOGO_PX[$size] / 2)}px`,
   lineHeight: 1,
 }));

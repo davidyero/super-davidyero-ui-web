@@ -1,5 +1,12 @@
 # Changelog — @davidyero/ui-web
 
+## 0.39.1 — 2026-12-11
+
+- **Fix: `SuperSidebar` en táctil.** Los encabezados de sección también miden 44px con
+  `pointer: coarse`. Nueva constante `touchTarget` en `styles/scale.ts`, usada por las entradas,
+  los encabezados y `SuperDropdown`.
+- El contador del sidebar pinta su número con `SuperTypography` (`label`), sin fuente literal.
+
 ## 0.39.0 — 2026-12-11
 
 - **Nuevo: `SuperLegalConsent`** (`@davidyero/ui-web/SuperLegalConsent`). Es el
