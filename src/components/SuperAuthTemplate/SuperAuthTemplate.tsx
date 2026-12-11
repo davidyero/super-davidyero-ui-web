@@ -1,4 +1,5 @@
 import { useState, type ReactElement, type ReactNode } from 'react';
+import { prefersReducedMotion } from '../../styles/motion';
 import { SuperIcon } from '../SuperIcon/SuperIcon';
 import { SuperTypography } from '../SuperTypography/SuperTypography';
 import {
@@ -33,11 +34,6 @@ interface Screen {
 const makeInert = (node: HTMLElement | null): void => {
   node?.setAttribute('inert', '');
 };
-
-const prefersReducedMotion = (): boolean =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
  * Plantilla de login y registro: marca con su frase, el formulario sobre vidrio
