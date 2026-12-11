@@ -1,6 +1,6 @@
 {
   "name": "@davidyero/ui-web",
-  "version": "0.38.3",
+  "version": "0.39.0",
   "description": "Design system web del ecosistema super-davidyero: componentes Super* con temas por variables CSS.",
   "type": "module",
   "license": "MIT",

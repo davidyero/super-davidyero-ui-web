@@ -1,5 +1,20 @@
 # Changelog — @davidyero/ui-web
 
+## 0.39.0 — 2026-12-11
+
+- **Nuevo: `SuperLegalConsent`** (`@davidyero/ui-web/SuperLegalConsent`). Es el
+  consentimiento del registro: términos y privacidad en **dos casillas separadas, las dos
+  obligatorias**, cada una con el enlace a su documento (se abre en otra pestaña, avisado para
+  lectores de pantalla). Decisión de David del 2026-12-11; es la regla L-ACE de auditar-legal.
+  - Props: `termsUrl`, `privacyUrl`, `termsAccepted`, `privacyAccepted`, `onTermsChange`,
+    `onPrivacyChange`, `showErrors` (la app lo activa al intentar enviar), `disabled`,
+    `locale` y `labels`. Textos ES/EN en `SUPER_LEGAL_CONSENT_TEXTS`.
+  - `isLegalConsentComplete(terms, privacy)` es la condición para dejar enviar.
+  - El backend lo espera así: el registro manda `acceptedTerms: true` y `acceptedPrivacy:
+    true` (backend ≥ 0.26.x, `src/shared/legal`).
+- `SuperCheckbox`: `label` acepta contenido (`ReactNode`), no solo texto, para poder llevar un
+  enlace. Compatible: un texto sigue valiendo igual.
+
 ## 0.38.3 — 2026-12-09
 
 - Comentario de `useSuperModal`: dice «Con `preventScroll`», como hace el código, y sin la

@@ -1,9 +1,10 @@
-import { ReactElement } from 'react';
+import { ReactNode, ReactElement } from 'react';
 
 interface SuperCheckboxProps {
     checked: boolean;
     onChange: (checked: boolean) => void;
-    label?: string;
+    /** Texto o contenido (p. ej. con un enlace, como en `SuperLegalConsent`). */
+    label?: ReactNode;
     hint?: string;
     error?: string;
     disabled?: boolean;

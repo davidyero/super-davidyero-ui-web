@@ -43,4 +43,4 @@ interface SuperLocaleThemeSwitchProps {
     className?: string;
 }
 
-export type { SuperLocaleThemeSwitchProps as S, SuperColorMode as a, SuperLocale as b, SuperLocaleThemeSwitchLabels as c };
+export type { SuperLocale as S, SuperLocaleThemeSwitchProps as a, SuperColorMode as b, SuperLocaleThemeSwitchLabels as c };
