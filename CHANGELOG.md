@@ -1,10 +1,20 @@
 # Changelog — @davidyero/ui-web
 
+## 0.39.2 — 2026-12-12
+
+- Nuevo `visuallyHidden` en `styles/visuallyHidden.ts`: el CSS de ocultación visual que repetían
+  `SuperLegalConsent` (`SrOnly`) y `SuperLogin` (`HiddenAccount`). Sin cambio visual.
+- README: `SuperLegalConsent` en la tabla de componentes.
+
 ## 0.39.1 — 2026-12-11
 
-- **Fix: `SuperSidebar` en táctil.** Los encabezados de sección también miden 44px con
-  `pointer: coarse`. Nueva constante `touchTarget` en `styles/scale.ts`, usada por las entradas,
-  los encabezados y `SuperDropdown`.
+- **Fix: `useSuperSidebar` ya no escribe en `localStorage` durante el render.** La escritura pasa
+  a un efecto y solo recuerda lo que el usuario decide al pulsar un encabezado; la sección que se
+  abre sola al navegar a una entrada activa ya no se recuerda.
+- `SuperBrand`: la inicial (sin `logo`) usa el radio del tema (`radius.md` / `radius.sm`) y un
+  tamaño de fuente derivado del logo (la mitad), en lugar de 10/8px y 18/15px literales.
+- Se extrae `touchTarget` a `styles/scale.ts`, usado por las entradas, los encabezados y
+  `SuperDropdown`. Sin cambio visual: los encabezados ya medían 44px con `pointer: coarse`.
 - El contador del sidebar pinta su número con `SuperTypography` (`label`), sin fuente literal.
 
 ## 0.39.0 — 2026-12-11
