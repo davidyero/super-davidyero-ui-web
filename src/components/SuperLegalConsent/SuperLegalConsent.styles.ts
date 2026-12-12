@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 import { focusVisible, space } from '../../styles/scale';
+import { visuallyHidden } from '../../styles/visuallyHidden';
 import { v } from '../../theme/vars';
 
 export const Group = styled.div({
@@ -17,14 +18,4 @@ export const DocLink = styled.a({
 });
 
 /** Texto solo para lectores de pantalla. */
-export const SrOnly = styled.span({
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  padding: 0,
-  margin: -1,
-  overflow: 'hidden',
-  clip: 'rect(0, 0, 0, 0)',
-  whiteSpace: 'nowrap',
-  border: 0,
-});
+export const SrOnly = styled.span(visuallyHidden);
