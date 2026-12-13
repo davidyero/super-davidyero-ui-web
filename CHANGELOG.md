@@ -1,5 +1,9 @@
 # Changelog — @davidyero/ui-web
 
+## 0.39.3 — 2026-12-13
+
+- `package-lock.json` sincronizado con la versión del paquete (seguía en 0.38.3).
+
 ## 0.39.2 — 2026-12-12
 
 - Nuevo `visuallyHidden` en `styles/visuallyHidden.ts`: el CSS de ocultación visual que repetían
