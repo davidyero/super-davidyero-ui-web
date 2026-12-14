@@ -50,9 +50,10 @@ var zIndex = {
 var scrim = "rgba(0, 0, 0, 0.45)";
 var slide = timing("base");
 var transition = timing("fast");
+var touchTarget = { "@media (pointer: coarse)": { minHeight: "44px" } };
 var focusVisible = {
   outline: "none",
   boxShadow: `0 0 0 3px ${v.focusRing}`
 };
 
-export { MIN_FONT_SIZE, breakpoints, fluidText, focusVisible, fontWeight, media, scrim, slide, space, textScale, transition, zIndex };
+export { MIN_FONT_SIZE, breakpoints, fluidText, focusVisible, fontWeight, media, scrim, slide, space, textScale, touchTarget, transition, zIndex };

@@ -1,6 +1,6 @@
-import { controlBox, controlText, FieldRoot, FieldLabel, describedBy, FieldMessage } from './chunk-S3WIIN6X.js';
+import { controlBox, controlText, FieldRoot, FieldLabel, describedBy, FieldMessage } from './chunk-3NTOCK5D.js';
 import { SuperIcon } from './chunk-5FQD532Q.js';
-import { space, zIndex } from './chunk-HF3T4CF3.js';
+import { space, zIndex, touchTarget } from './chunk-ZRRY5OAR.js';
 import { timing, motion, reducedMotion } from './chunk-KETZYNAG.js';
 import { v } from './chunk-VQ2WXUA7.js';
 import { createPortal } from 'react-dom';
@@ -91,7 +91,7 @@ var Option = styled.li(
     cursor: $disabled ? "not-allowed" : "pointer",
     // El texto baja de línea antes que salirse de la lista.
     overflowWrap: "anywhere",
-    "@media (pointer: coarse)": { minHeight: "44px", fontSize: "16px" }
+    "@media (pointer: coarse)": { ...touchTarget["@media (pointer: coarse)"], fontSize: "16px" }
   })
 );
 var OptionLabel = styled.span({ flex: 1, minWidth: 0 });

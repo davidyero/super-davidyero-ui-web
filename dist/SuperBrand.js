@@ -1,5 +1,5 @@
-import { SuperTypography } from './chunk-YEEOPOLF.js';
-import { space, fontWeight } from './chunk-HF3T4CF3.js';
+import { SuperTypography } from './chunk-SKMZOO4D.js';
+import { space, fontWeight } from './chunk-ZRRY5OAR.js';
 import './chunk-KETZYNAG.js';
 import { v } from './chunk-VQ2WXUA7.js';
 import './chunk-X7SCOXRS.js';
@@ -31,11 +31,11 @@ var Initial = styled("span", {
   justifyContent: "center",
   width: "100%",
   height: "100%",
-  borderRadius: $size === "md" ? 10 : 8,
+  borderRadius: $size === "md" ? v.radius.md : v.radius.sm,
   background: v.primary,
   color: v.onPrimary,
   fontWeight: fontWeight.bold,
-  fontSize: $size === "md" ? 18 : 15,
+  fontSize: `${Math.round(LOGO_PX[$size] / 2)}px`,
   lineHeight: 1
 }));
 var SuperBrand = ({
