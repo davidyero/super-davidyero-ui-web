@@ -1,13 +1,13 @@
 import { SIDEBAR_VARS } from './chunk-SO3DWQCZ.js';
-import { SuperTooltip } from './chunk-XPCTM7N5.js';
-import { SuperTypography } from './chunk-YEEOPOLF.js';
+import { SuperTooltip } from './chunk-WAUFDT7D.js';
+import { SuperTypography } from './chunk-SKMZOO4D.js';
 import { SuperIcon } from './chunk-5FQD532Q.js';
 import { useSuperTheme } from './chunk-2OYI3VCV.js';
-import { space, focusVisible, transition } from './chunk-HF3T4CF3.js';
+import { space, focusVisible, transition, touchTarget } from './chunk-ZRRY5OAR.js';
 import { reducedMotion, transitionOf, timing, ms } from './chunk-KETZYNAG.js';
 import { v } from './chunk-VQ2WXUA7.js';
 import './chunk-X7SCOXRS.js';
-import { useId, Fragment as Fragment$1, useMemo, useState, useCallback } from 'react';
+import { useId, Fragment as Fragment$1, useMemo, useState, useEffect, useCallback } from 'react';
 import styled from '@emotion/styled';
 import { jsxs, jsx, Fragment } from '@emotion/react/jsx-runtime';
 
@@ -57,7 +57,7 @@ var entryStyles = ({ $active, $collapsed }) => ({
   // 36px, como los encabezados de sección: con 44 la entrada activa se veía como un bloque.
   // En pantallas táctiles vuelve a 44 para que el dedo acierte.
   minHeight: "36px",
-  "@media (pointer: coarse)": { minHeight: "44px" },
+  ...touchTarget,
   boxSizing: "border-box",
   padding: $collapsed ? 0 : `0 ${space.md}`,
   border: "none",
@@ -75,6 +75,7 @@ var entryStyles = ({ $active, $collapsed }) => ({
   },
   "&:focus-visible": focusVisible
 });
+var ICON_BOX = "20px";
 var ownProp = (prop) => prop !== "as" && !prop.startsWith("$");
 var EntryButton = styled("button", { shouldForwardProp: ownProp })(
   entryStyles
@@ -95,7 +96,7 @@ var SectionToggle = styled.button({
   width: "100%",
   minHeight: "36px",
   // Igual que las entradas: en táctil, 44px de objetivo.
-  "@media (pointer: coarse)": { minHeight: "44px" },
+  ...touchTarget,
   marginTop: sectionGap,
   padding: `0 ${space.md}`,
   boxSizing: "border-box",
@@ -152,15 +153,13 @@ var Count = styled.span(({ $rail }) => ({
   alignItems: "center",
   justifyContent: "center",
   flexShrink: 0,
-  minWidth: "20px",
-  height: "20px",
+  minWidth: ICON_BOX,
+  height: ICON_BOX,
   padding: `0 ${space.xs}`,
   boxSizing: "border-box",
   borderRadius: v.radius.pill,
   background: v.primary,
   color: v.onPrimary,
-  fontSize: "13px",
-  fontWeight: 600,
   lineHeight: 1,
   fontVariantNumeric: "tabular-nums",
   marginLeft: $rail ? void 0 : "auto",
@@ -177,8 +176,8 @@ var Leading = styled.span({
   alignItems: "center",
   justifyContent: "center",
   flexShrink: 0,
-  width: "20px",
-  height: "20px",
+  width: ICON_BOX,
+  height: ICON_BOX,
   overflow: "hidden",
   "& > img, & > svg": { width: "100%", height: "100%", objectFit: "contain" }
 });
@@ -239,13 +238,10 @@ var useSuperSidebar = (items, sections, storageKey, activeId, singleOpen = false
     const open = sectionIds.find((id) => chosen[id] === false) ?? sectionIds.find((id) => !(id in chosen) && !preferred(id));
     return Object.fromEntries(sectionIds.map((id) => [id, id !== open]));
   }, [sectionIds, sections, chosen, stored, singleOpen]);
-  const commit = useCallback(
-    (next) => {
-      setChosen(next);
-      writeStored(storageKey, next);
-    },
-    [storageKey]
-  );
+  const [remembered, setRemembered] = useState(null);
+  useEffect(() => {
+    if (remembered) writeStored(storageKey, remembered);
+  }, [remembered, storageKey]);
   const opening = useCallback(
     (id) => singleOpen ? { ...Object.fromEntries(sectionIds.map((other) => [other, true])), [id]: false } : { ...folded, [id]: false },
     [folded, sectionIds, singleOpen]
@@ -255,11 +251,15 @@ var useSuperSidebar = (items, sections, storageKey, activeId, singleOpen = false
   const openKey = activeSection ? `${String(activeId)}@${activeSection}` : void 0;
   if (openKey !== openedFor) {
     setOpenedFor(openKey);
-    if (activeSection && folded[activeSection]) commit(opening(activeSection));
+    if (activeSection && folded[activeSection]) setChosen(opening(activeSection));
   }
   const toggle = useCallback(
-    (id) => commit(folded[id] ? opening(id) : { ...folded, [id]: true }),
-    [commit, folded, opening]
+    (id) => {
+      const next = folded[id] ? opening(id) : { ...folded, [id]: true };
+      setChosen(next);
+      setRemembered(next);
+    },
+    [folded, opening]
   );
   return { ...groups, isFolded: (id) => Boolean(folded[id]), toggle };
 };
@@ -303,7 +303,7 @@ var SuperSidebar = ({
           children: item.label
         }
       ),
-      badge ? /* @__PURE__ */ jsx(Count, { $rail: collapsed, "aria-hidden": "true", children: countText(badge) }) : null,
+      badge ? /* @__PURE__ */ jsx(Count, { $rail: collapsed, "aria-hidden": "true", children: /* @__PURE__ */ jsx(SuperTypography, { variant: "label", color: "inherit", as: "span", children: countText(badge) }) }) : null,
       !collapsed && item.trailing ? /* @__PURE__ */ jsx(Trailing, { children: item.trailing }) : null
     ] });
     const common = {

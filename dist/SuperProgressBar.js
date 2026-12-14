@@ -1,4 +1,4 @@
-import { space, transition } from './chunk-HF3T4CF3.js';
+import { space, transition } from './chunk-ZRRY5OAR.js';
 import './chunk-KETZYNAG.js';
 import { v } from './chunk-VQ2WXUA7.js';
 import './chunk-X7SCOXRS.js';

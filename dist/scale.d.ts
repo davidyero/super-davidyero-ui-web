@@ -148,11 +148,17 @@ declare const scrim = "rgba(0, 0, 0, 0.45)";
 declare const slide: string;
 /** Hover y colores. Alias de `motion.duration.fast` + `easing.out` (`timing('fast')`). */
 declare const transition: string;
+/** Objetivo táctil: con puntero grueso (dedo) el control mide al menos 44px de alto. */
+declare const touchTarget: {
+    readonly '@media (pointer: coarse)': {
+        readonly minHeight: "44px";
+    };
+};
 /** Anillo de foco visible, el mismo en todos los controles. */
 declare const focusVisible: {
     readonly outline: "none";
     readonly boxShadow: `0 0 0 3px ${string}`;
 };
 
-export { MIN_FONT_SIZE, breakpoints, fluidText, focusVisible, fontWeight, media, scrim, slide, space, textScale, transition, zIndex };
+export { MIN_FONT_SIZE, breakpoints, fluidText, focusVisible, fontWeight, media, scrim, slide, space, textScale, touchTarget, transition, zIndex };
 export type { Breakpoint, FontWeight, TextVariant };

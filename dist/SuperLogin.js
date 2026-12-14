@@ -1,12 +1,13 @@
-import { SuperInput } from './chunk-WLSUUPNG.js';
-import './chunk-S3WIIN6X.js';
-import { SuperAuthTemplate } from './chunk-W4FIEYXY.js';
-import { SuperTypography } from './chunk-YEEOPOLF.js';
-import { SuperButton } from './chunk-UI2IDHZE.js';
-import './chunk-YUSD5QDM.js';
+import { SuperInput } from './chunk-AL2MJN6Z.js';
+import { visuallyHidden } from './chunk-UTEPSTUO.js';
+import './chunk-3NTOCK5D.js';
+import { SuperAuthTemplate } from './chunk-2MS7QRAH.js';
+import { SuperTypography } from './chunk-SKMZOO4D.js';
+import { SuperButton } from './chunk-CXR3AKRM.js';
+import './chunk-XPVJEG5J.js';
 import './chunk-5FQD532Q.js';
 import './chunk-2OYI3VCV.js';
-import { space } from './chunk-HF3T4CF3.js';
+import { space } from './chunk-ZRRY5OAR.js';
 import './chunk-KETZYNAG.js';
 import './chunk-VQ2WXUA7.js';
 import './chunk-X7SCOXRS.js';
@@ -25,17 +26,7 @@ var Form = styled.form({
   flexDirection: "column",
   gap: space.lg
 });
-var HiddenAccount = styled.input({
-  position: "absolute",
-  width: 1,
-  height: 1,
-  padding: 0,
-  margin: -1,
-  overflow: "hidden",
-  clip: "rect(0, 0, 0, 0)",
-  whiteSpace: "nowrap",
-  border: 0
-});
+var HiddenAccount = styled.input(visuallyHidden);
 var Extra = styled.div({
   marginTop: space.lg
 });

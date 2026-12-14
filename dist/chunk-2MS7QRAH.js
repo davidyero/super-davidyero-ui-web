@@ -1,7 +1,7 @@
-import { SuperTypography } from './chunk-YEEOPOLF.js';
+import { SuperTypography } from './chunk-SKMZOO4D.js';
 import { SuperIcon } from './chunk-5FQD532Q.js';
-import { space, media, fluidText } from './chunk-HF3T4CF3.js';
-import { motion, timing, staggerDelay, reducedMotion } from './chunk-KETZYNAG.js';
+import { space, media, fluidText } from './chunk-ZRRY5OAR.js';
+import { motion, timing, staggerDelay, reducedMotion, prefersReducedMotion } from './chunk-KETZYNAG.js';
 import { v } from './chunk-VQ2WXUA7.js';
 import { useState } from 'react';
 import { keyframes } from '@emotion/react';
@@ -212,7 +212,6 @@ var Foot = styled.footer({
 var makeInert = (node) => {
   node?.setAttribute("inert", "");
 };
-var prefersReducedMotion = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var SuperAuthTemplate = ({
   brand,
   tagline,
