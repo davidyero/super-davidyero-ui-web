@@ -1,5 +1,11 @@
 # Changelog — @davidyero/ui-web
 
+## 0.39.4 — 2026-12-18
+
+- **`dist/` regenerado.** Hasta ahora `dist/` (lo único que reciben las apps, `files: ["dist"]`) no incluía
+  los cambios de 0.39.1 y 0.39.2 (fix de `useSuperSidebar`, `touchTarget`, inicial de `SuperBrand`,
+  `visuallyHidden`). Esos cambios llegan de verdad en 0.39.4: fija la etiqueta `v0.39.4`, no `0.39.1`–`0.39.3`.
+
 ## 0.39.3 — 2026-12-13
 
 - `package-lock.json` sincronizado con la versión del paquete (seguía en 0.38.3).
