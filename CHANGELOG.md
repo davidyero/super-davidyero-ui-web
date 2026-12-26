@@ -1,5 +1,15 @@
 # Changelog — @davidyero/ui-web
 
+## 0.40.0 — 2026-12-26
+
+- Nuevo **`SuperAppleButton`** (`@davidyero/ui-web/SuperAppleButton`): «Continuar con Apple» con Sign in
+  with Apple JS en ventana emergente. Entrega `{ identityToken, name? }` por `onCredential` para
+  `POST /auth/apple`; Apple solo da el nombre la primera vez. Mismo alto, forma y ancho que
+  `SuperGoogleButton`, negro en claro y blanco en oscuro. Sin `clientId` (Services ID) no se pinta.
+  - `onError` avisa si Apple falla o el navegador bloquea la ventana; cerrarla a mano no avisa.
+  - La web que lo use añade `https://appleid.cdn-apple.com` a `script-src` de su CSP y da de alta su
+    dominio y su URL de retorno (por defecto, el origen) en el Services ID.
+
 ## 0.39.4 — 2026-12-18
 
 - **`dist/` regenerado.** Hasta ahora `dist/` (lo único que reciben las apps, `files: ["dist"]`) no incluía
