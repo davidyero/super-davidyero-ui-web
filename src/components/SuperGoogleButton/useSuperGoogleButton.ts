@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useSuperTheme } from '../../theme/SuperThemeContext';
+import { loadScript } from '../../utils/loadScript';
 
 const SCRIPT = 'https://accounts.google.com/gsi/client';
 /** Google pinta el botón entre 200 y 400 px de ancho. */
@@ -21,22 +22,6 @@ const useSlotWidth = (slot: RefObject<HTMLDivElement | null>, active: boolean): 
   }, [slot, active]);
   return width;
 };
-let loading: Promise<void> | null = null;
-
-const loadScript = (): Promise<void> => {
-  loading ??= new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = SCRIPT;
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      loading = null;
-      reject(new Error('gsi'));
-    };
-    document.head.append(script);
-  });
-  return loading;
-};
 
 /** Pinta el botón oficial de Google (Identity Services) y entrega el ID token. */
 export const useSuperGoogleButton = (
@@ -55,7 +40,7 @@ export const useSuperGoogleButton = (
   useEffect(() => {
     if (!clientId) return;
     let cancelled = false;
-    loadScript()
+    loadScript(SCRIPT)
       .then(() => {
         const google = window.google;
         const node = slot.current;

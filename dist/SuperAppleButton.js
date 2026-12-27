@@ -1,3 +1,4 @@
+import { loadScript } from './chunk-ZC4RWF2L.js';
 import { useSuperTheme } from './chunk-2OYI3VCV.js';
 import { SuperTypography } from './chunk-SKMZOO4D.js';
 import './chunk-ZRRY5OAR.js';
@@ -37,22 +38,7 @@ var CANCELLED = /* @__PURE__ */ new Set([
   "user_cancelled_authorize",
   "user_trigger_new_signin_flow"
 ]);
-var loading = null;
-var loadScript = (locale) => {
-  loading ??= new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = scriptUrl(locale);
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      loading = null;
-      script.remove();
-      reject(new Error("appleid"));
-    };
-    document.head.append(script);
-  });
-  return loading;
-};
+var loadApple = (locale) => loadScript(scriptUrl(locale), "appleid");
 var isCancelled = (error) => typeof error === "object" && error !== null && "error" in error && typeof error.error === "string" && CANCELLED.has(error.error);
 var fullName = (response) => {
   const { firstName, lastName } = response.user?.name ?? {};
@@ -68,14 +54,14 @@ var useSuperAppleButton = ({
   const [pending, setPending] = useState(false);
   const busy = useRef(false);
   useEffect(() => {
-    if (clientId) loadScript(locale).catch(() => void 0);
+    if (clientId) loadApple(locale).catch(() => void 0);
   }, [clientId, locale]);
   const signIn = useCallback(async () => {
     if (!clientId || busy.current) return;
     busy.current = true;
     setPending(true);
     try {
-      if (!window.AppleID) await loadScript(locale);
+      if (!window.AppleID) await loadApple(locale);
       const apple = window.AppleID;
       if (!apple) throw new Error("appleid");
       apple.auth.init({

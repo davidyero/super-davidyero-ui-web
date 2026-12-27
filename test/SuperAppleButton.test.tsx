@@ -11,7 +11,7 @@ const CDN = 'https://appleid.cdn-apple.com/';
 const scripts = (): HTMLScriptElement[] =>
   Array.from(document.head.querySelectorAll<HTMLScriptElement>(`script[src^="${CDN}"]`));
 
-// El hook guarda la carga del script en el módulo: cada test lo importa de cero.
+// `loadScript` guarda la carga del script en el módulo: cada test lo importa de cero.
 const load = async () => {
   vi.resetModules();
   const [{ SuperAppleButton }, { SuperThemeProvider }] = await Promise.all([
@@ -64,6 +64,30 @@ describe('SuperAppleButton (0.40)', () => {
     rerender(ui({ locale: 'en' }));
     expect(screen.getByRole('button', { name: 'Continue with Apple' })).toBeInTheDocument();
     expect(scripts()).toHaveLength(1);
+  });
+
+  it('si el script falla lo quita y el toque lo reintenta', async () => {
+    delete window.AppleID;
+    signIn.mockResolvedValue({ authorization: { id_token: 'jwt' } });
+    const onCredential = vi.fn();
+    const ui = await load();
+    render(ui({ onCredential }));
+    await act(async () => {
+      scripts()[0]?.dispatchEvent(new Event('error'));
+      await Promise.resolve();
+    });
+    expect(scripts()).toHaveLength(0);
+
+    await press();
+    expect(scripts()).toHaveLength(1);
+    window.AppleID = { auth: { init, signIn } };
+    await act(async () => {
+      scripts()[0]?.dispatchEvent(new Event('load'));
+      await Promise.resolve();
+    });
+    await vi.waitFor(() =>
+      expect(onCredential).toHaveBeenCalledWith({ identityToken: 'jwt', name: undefined }),
+    );
   });
 
   it('entrega el identity token y el nombre de la primera vez', async () => {
