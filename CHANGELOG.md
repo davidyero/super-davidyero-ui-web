@@ -1,5 +1,11 @@
 # Changelog — @davidyero/ui-web
 
+## 0.40.1 — 2026-12-27
+
+- **Fix: `SuperGoogleButton` ya no deja etiquetas `<script>` muertas en `head`** cuando falla la carga
+  de Google y se reintenta. El cargador que repetían `SuperGoogleButton` y `SuperAppleButton` pasa al
+  util interno `utils/loadScript.ts`. Sin cambios de API.
+
 ## 0.40.0 — 2026-12-26
 
 - Nuevo **`SuperAppleButton`** (`@davidyero/ui-web/SuperAppleButton`): «Continuar con Apple» con Sign in

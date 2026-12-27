@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { loadScript } from '../../utils/loadScript';
 import type {
   AppleIdentityServices,
   AppleSignInResponse,
@@ -17,23 +18,8 @@ const CANCELLED = new Set([
   'user_trigger_new_signin_flow',
 ]);
 
-let loading: Promise<void> | null = null;
-
-const loadScript = (locale: string): Promise<void> => {
-  loading ??= new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = scriptUrl(locale);
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      loading = null;
-      script.remove();
-      reject(new Error('appleid'));
-    };
-    document.head.append(script);
-  });
-  return loading;
-};
+/** El SDK de Apple se carga una vez, en el primer idioma pedido: cambiar de idioma no lo repite. */
+const loadApple = (locale: string): Promise<void> => loadScript(scriptUrl(locale), 'appleid');
 
 const isCancelled = (error: unknown): boolean =>
   typeof error === 'object' &&
@@ -66,7 +52,7 @@ export const useSuperAppleButton = ({
   // Se carga al montar para que el toque abra la ventana al momento: si hay que esperar a la
   // red entre medias, Safari la bloquea. Si falla, el toque lo reintenta.
   useEffect(() => {
-    if (clientId) loadScript(locale).catch(() => undefined);
+    if (clientId) loadApple(locale).catch(() => undefined);
   }, [clientId, locale]);
 
   const signIn = useCallback(async (): Promise<void> => {
@@ -74,7 +60,7 @@ export const useSuperAppleButton = ({
     busy.current = true;
     setPending(true);
     try {
-      if (!window.AppleID) await loadScript(locale);
+      if (!window.AppleID) await loadApple(locale);
       const apple: AppleIdentityServices | undefined = window.AppleID;
       if (!apple) throw new Error('appleid');
       apple.auth.init({

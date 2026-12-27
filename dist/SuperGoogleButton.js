@@ -1,3 +1,4 @@
+import { loadScript } from './chunk-ZC4RWF2L.js';
 import { useSuperTheme } from './chunk-2OYI3VCV.js';
 import styled from '@emotion/styled';
 import { useRef, useEffect, useState } from 'react';
@@ -32,21 +33,6 @@ var useSlotWidth = (slot, active) => {
   }, [slot, active]);
   return width;
 };
-var loading = null;
-var loadScript = () => {
-  loading ??= new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = SCRIPT;
-    script.async = true;
-    script.onload = () => resolve();
-    script.onerror = () => {
-      loading = null;
-      reject(new Error("gsi"));
-    };
-    document.head.append(script);
-  });
-  return loading;
-};
 var useSuperGoogleButton = (clientId, locale, onCredential) => {
   const slot = useRef(null);
   const { mode } = useSuperTheme();
@@ -58,7 +44,7 @@ var useSuperGoogleButton = (clientId, locale, onCredential) => {
   useEffect(() => {
     if (!clientId) return;
     let cancelled = false;
-    loadScript().then(() => {
+    loadScript(SCRIPT).then(() => {
       const google = window.google;
       const node = slot.current;
       if (cancelled || !google || !node) return;

@@ -9,7 +9,7 @@ const GSI = 'https://accounts.google.com/gsi/client';
 
 type InitOptions = Parameters<GoogleIdentityServices['accounts']['id']['initialize']>[0];
 
-// El hook guarda la carga del script en una variable de módulo (`loading`): cada test
+// `loadScript` guarda la carga del script en el módulo: cada test
 // importa de cero el componente y el proveedor (que comparten contexto) para no
 // depender del orden.
 const load = async () => {
@@ -134,10 +134,12 @@ describe('SuperGoogleButton (0.22)', () => {
     expect(renderButton).not.toHaveBeenCalled();
     // Queda el hueco (el login normal sigue), sin botón de Google dentro.
     expect(container.querySelector('.gsi-slot')?.childElementCount).toBe(0);
+    // La etiqueta fallida no se queda en `head`.
+    expect(gsiScripts()).toHaveLength(0);
     unmount();
 
     render(ui({ clientId: 'web-client' }));
-    expect(gsiScripts()).toHaveLength(2);
+    expect(gsiScripts()).toHaveLength(1);
     await settle(lastScript(), 'load');
     expect(initialize).toHaveBeenCalledTimes(1);
     expect(renderButton).toHaveBeenCalledTimes(1);
